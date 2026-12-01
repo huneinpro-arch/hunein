@@ -615,10 +615,12 @@ body.m3o{overflow:hidden}
 <div class="shell rv">
 <form id="f" novalidate>
 <div class="stp" id="stp"><a href="#s1" class="on"><b>1</b><span>الدورات</span></a><a href="#s2"><b>2</b><span>بياناتك</span></a><a href="#s3"><b>3</b><span>التوصيل</span></a><a href="#s4"><b>4</b><span>الدفع</span></a></div>
-<div class="fs" id="s1"><h3><b>1</b> اختر الدورات اللي تحبها</h3><div class="opts" id="pl"></div><div class="tier" id="tr"></div></div>
+<div class="fs" id="s1"><h3><b>1</b> اختر الدورات اللي تحبها</h3><div class="opts" id="pl"></div><div class="tier" id="tr"></div>
+<div class="fld" style="margin-top:18px"><label>كيف تريد استلام الدورة؟</label><div class="opts o2" id="md"></div></div></div>
 <div class="fs" id="s2"><h3><b>2</b> معلوماتك</h3><div class="row">
 <div class="fld"><label for="nm">الاسم واللقب</label><input id="nm" autocomplete="name" placeholder="اكتب الاسم واللقب"></div>
 <div class="fld"><label for="ph">رقم الهاتف (واتساب)</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثال: 06xxxxxxxx"></div>
+<div class="fld full" id="emw" style="display:none"><label for="em">البريد الإلكتروني (Gmail)</label><input id="em" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="example@gmail.com"><div class="note">سيصلك رابط Google Drive الخاص بالدورة على هذا البريد.</div></div>
 <div class="fld full"><div class="wan"><i>💬</i><span>الرجاء التسجيل برقم الواتساب أفضل حتى يتسنى لنا مراسلتكم أو التواصل معكم.</span></div></div></div></div>
 <div class="fs" id="s3"><h3><b>3</b> التوصيل</h3>
 <div class="fld" style="margin-bottom:14px"><label for="wl">الولاية</label><select id="wl"><option value="">اختر الولاية</option></select></div>
@@ -634,7 +636,7 @@ body.m3o{overflow:hidden}
 <div class="pi"><div><small>المفتاح</small><b class="mn" id="p_k"></b></div><button type="button" class="cpb" data-cp="p_k">نسخ</button></div>
 <div class="pi"><div><small>RIP (بريدي موب)</small><b class="mn" id="p_r"></b></div><button type="button" class="cpb" data-cp="p_r">نسخ</button></div>
 <div class="pi amt"><div><small>المبلغ المطلوب (سعر الدورة فقط)</small><b id="p_a">—</b></div><button type="button" class="cpb" data-cp="p_a">نسخ</button></div>
-<p class="hint">اكتب اسمك ورقم هاتفك في سبب التحويل. حقوق التوصيل لا تُدفع الآن، تدفعها عند وصول طلبك.</p>
+<p class="hint" id="phn">اكتب اسمك ورقم هاتفك في سبب التحويل. حقوق التوصيل لا تُدفع الآن، تدفعها عند وصول طلبك.</p>
 <label class="upl" for="rf"><i class="ic">⬆️</i><span><b>اختر الوصل (صورة أو PDF)</b><small>لقطة شاشة من بريدي موب أو صورة وصل الدفع في CCP.</small></span></label>
 <input type="file" id="rf" accept="image/*,application/pdf" hidden>
 <div class="rfp" id="rfp"></div>
@@ -730,7 +732,8 @@ function m(n){return Number(n).toLocaleString('en')+' دج'}
 function find(a,id){return a.filter(function(x){return x.id==id})[0]}
 function tier(k){return PK.filter(function(t){return t.k==k})[0]}
 /* الطلب الحالي من الدورات المختارة: دورة واحدة بسعرها، أو حقيبة حسب العدد */
-function cur(){var cs=CS.filter(function(x){return sel.cs.indexOf(x.id)>-1}),n=cs.length;if(!n)return null;
+function cur(){var p=cur0();if(!p||!dv())return p;var q={};for(var a in p)q[a]=p[a];q.p=Math.max(0,p.p-DRV);q.val=p.val+' (Google Drive)';return q}
+function cur0(){var cs=CS.filter(function(x){return sel.cs.indexOf(x.id)>-1}),n=cs.length;if(!n)return null;
  var ids=cs.map(function(x){return x.id}),items=cs.map(function(x){return x.n});
  if(n==1)return {id:ids[0],n:cs[0].n,val:cs[0].val,p:cs[0].p,ids:ids,items:items};
  var t=tier(n);return {id:t.id,n:t.n,val:t.n+' '+cs.map(function(x){return x.cd}).join(' + '),p:t.p,sep:n*5000,ids:ids,items:items}}
@@ -804,7 +807,8 @@ var FQ=[['ما هو محتوى دورة Robot حسب RPA 2024؟','Modélisation 
 $('fq').innerHTML=FQ.map(function(q,i){return '<details'+(i==0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p>'+(q[2]?'<div class="ap" id="ap3"></div>':'')+'</details>'}).join('');
 mkPlayer($('ap3'),AUD.who,'🎧 استمع للجواب');
 /* ---- النموذج ---- */
-var sel={cs:[],w:'',c:'dhd',pc:'dhd',t:'h',pay:'cod'};
+var sel={cs:[],w:'',c:'dhd',pc:'dhd',t:'h',pay:'cod',md:'u'};
+var DRV=700;function dv(){return sel.md=='d'}
 $('wl').innerHTML+=W.map(function(n,i){return '<option value="'+(i+1)+'">'+('0'+(i+1)).slice(-2)+' - '+n+'</option>'}).join('');
 function co(){return find(CO,sel.c)}
 function rt(cid,w){return (RATES[cid]||{})[w]||find(CO,cid)}
@@ -828,8 +832,10 @@ function lst(){return CMF[sel.w]||[]}
 function draw(){
  if(sel.w){var r0=rt(sel.pc,sel.w);if(r0.o>0||r0.h>0)sel.c=sel.pc;else{var f=CO.filter(function(c){var r=rt(c.id,sel.w);return r.o>0||r.h>0})[0];if(f)sel.c=f.id}
   if(pr(sel.c,sel.w,sel.t)<=0){var al=sel.t=='h'?'o':'h';if(pr(sel.c,sel.w,al)>0)sel.t=al}}
- $('pl').innerHTML=CS.slice().sort(function(a,b){return b.p-a.p}).map(function(x){var on=sel.cs.indexOf(x.id)>-1;return '<div class="op'+(on?' on':'')+'" data-sp="'+x.id+'" role="checkbox" aria-checked="'+on+'" tabindex="0"><i class="ic">'+ICN[x.id]+'</i><span class="tx">'+esc(x.n)+'<small>دورة مسجلة في فلاشة</small></span><b>'+m(x.p)+'</b><i class="bx">'+(on?'✓':'')+'</i></div>'}).join('');
+ $('pl').innerHTML=CS.slice().sort(function(a,b){return b.p-a.p}).map(function(x){var on=sel.cs.indexOf(x.id)>-1;return '<div class="op'+(on?' on':'')+'" data-sp="'+x.id+'" role="checkbox" aria-checked="'+on+'" tabindex="0"><i class="ic">'+ICN[x.id]+'</i><span class="tx">'+esc(x.n)+'<small>'+(dv()?'دورة مسجلة على Google Drive':'دورة مسجلة في فلاشة')+'</small></span><b>'+m(x.p)+'</b><i class="bx">'+(on?'✓':'')+'</i></div>'}).join('');
  tr();
+ $('md').innerHTML=[['u','💾','فلاشة','توصيل للمنزل أو المكتب'],['d','☁️','Google Drive','رابط على بريدك، بدون توصيل · خصم '+m(DRV)+' على كل عرض']].map(function(x){return '<div class="op'+(sel.md==x[0]?' on':'')+'" data-md="'+x[0]+'" role="button" tabindex="0"><i class="ic">'+x[1]+'</i><span class="tx">'+x[2]+'<small>'+x[3]+'</small></span></div>'}).join('');
+ $('s3').style.display=dv()?'none':'';$('emw').style.display=dv()?'':'none';var s3l=document.querySelector('#stp a[href="#s3"]');if(s3l)s3l.style.display=dv()?'none':'';
  $('co').innerHTML=CO.map(function(c){var r=rt(c.id,sel.w),na=r.o<=0&&r.h<=0;return '<div class="op'+(sel.c==c.id?' on':'')+(na?' off':'')+'" data-sc="'+c.id+'" role="button" tabindex="0"><i class="ic">🚚</i><span class="tx">'+c.n+'<small>'+(na?'غير متوفر في ولايتك':'مكتب '+(r.o>0?m(r.o):'—')+' · منزل '+(r.h>0?m(r.h):'—'))+'</small></span></div>'}).join('');
  $('ty').innerHTML=[['h','🏠','التوصيل للمنزل'],['o','🏢','التوصيل لمكتب الشركة']].map(function(x){var v=pr(sel.c,sel.w,x[0]);return '<div class="op'+(sel.t==x[0]?' on':'')+(v<=0?' off':'')+'" data-st="'+x[0]+'" role="button" tabindex="0"><i class="ic">'+x[1]+'</i><span class="tx">'+x[2]+'</span><b>'+(v>0?m(v):'غير متوفر')+'</b></div>'}).join('');
  cm();if(sel.w&&rate()<=0)$('nt').textContent='⚠️ '+co().n+' لا تغطي هذا الخيار في ولايتك حالياً. تواصل معنا عبر واتساب حنين '+C.WA_SHOW+' لترتيب التوصيل.';pm();sum()}
@@ -857,15 +863,17 @@ function cm(){var s=$('cm'),tx=$('cmt'),nt=$('nt'),keep=s.value;
  }else{fill(lst(),false);if(!CMC[w])cmGet(w,function(d){if(d&&sel.w==w&&sel.t!='h')cmRelabel()})}
  nt.textContent=home?'اختر بلديتك':'📍 تظهر هنا البلديات التي بها مكاتب '+co().n+' في هذه الولاية.'}
 /* شريط الحقيبة: يبيّن الحقيبة الحالية والدورة التالية التي تفتح حقيبة أكبر */
-function tr(){var n=sel.cs.length,t=tier(n),nx=tier(n+1),p=cur(),h='',up='';
+function tr(){var n=sel.cs.length,t=tier(n),nx=tier(n+1),p=cur0(),h='',up='';
  /* عرض الإغراء: كم تكلف الدورة الإضافية فعلاً، وكم يربح الزبون في جيبه */
  if(n&&nx){var sep=(n+1)*5000;up='<div class="up"><span class="ut">🔥 عرض خاص لك</span>أضف '+['','دورة ثانية','دورة ثالثة','الدورة الرابعة'][n]+' بـ <b>'+m(nx.p-p.p)+' فقط</b> بدل '+m(5000)+'، وتأخذ <b>'+nx.n+' '+'⭐'.repeat(nx.st)+'</b><span class="upp">بـ <strong>'+m(nx.p)+'</strong> بدل <s>'+m(sep)+'</s></span><em>💰 تربح '+m(sep-nx.p)+' في جيبك!</em></div>'}
  if(!n)h='👆 اختر الدورات اللي تحبها: <b>دورتان</b> = حقيبة المهندس ('+m(tier(2).p)+')، <b>3 دورات</b> = حقيبة المهندس برو ('+m(tier(3).p)+')، <b>الدورات الأربع</b> = حقيبة المهندس PROMAX ('+m(tier(4).p)+').';
  else if(n==1)h='اخترت دورة واحدة: <b>'+m(p.p)+'</b>'+up;
  else h='🎁 مبروك! اخترت '+n+' دورات = <b>'+t.n+' '+'⭐'.repeat(t.st)+'</b><span class="upp">بـ <strong>'+m(t.p)+'</strong> بدل <s>'+m(p.sep)+'</s></span><em>ربحت '+m(p.sep-t.p)+' في جيبك</em>'+up;
+ if(dv()&&n)h+='<span class="upp">☁️ على Google Drive: خصم <strong>'+m(DRV)+'</strong> على الطلب (في كل عرض)، الدفع بريدي موب / CCP فقط.</span>';
  $('tr').className='tier'+(n>1?' ok':'');$('tr').innerHTML=h}
 function sum(){var p=cur(),sh=rate(),cc=sel.pay=='ccp';$('sp').textContent=p?p.n:'—';$('sq').textContent=p?m(p.p):'—';$('sl').textContent='سعر التوصيل ('+co().n+(sel.t=='o'?' · مكتب':' · منزل')+')';$('ss').textContent=m(sh);$('st').textContent=p?m(p.p+sh):'—';
   $('sq').parentNode.style.display=cc?'none':'';$('st').parentNode.style.display=cc?'none':'';$('sx1').className='x';$('sx2').className='x';$('sn').textContent=p?m(p.p):'—';$('sd').textContent=sh>0?m(sh):'—';
+  if(dv()){$('sq').parentNode.style.display='';$('ss').parentNode.style.display='none';$('st').parentNode.style.display='none';$('sq').textContent=p?m(p.p)+' (Google Drive)':'—'}else $('ss').parentNode.style.display='';
   $('sb').textContent=cc?'📤 إرسال الوصل وتأكيد الطلب':'✅ تأكيد طلب الدورة'}
 function tog(id,on){var i=sel.cs.indexOf(id);if(on==null)on=i<0;if(on&&i<0)sel.cs.push(id);if(!on&&i>-1)sel.cs.splice(i,1)}
 document.addEventListener('click',function(e){
@@ -874,20 +882,20 @@ document.addEventListener('click',function(e){
  if(e.target.closest('#lb')){$('lb').classList.remove('on');return}
  var tb=e.target.closest('[data-tb]');if(tb){showTab(tb.dataset.tb);return}
  var cb=e.target.closest('[data-cp]');if(cb){var ce=$(cb.dataset.cp);cpy(cb.dataset.cp=='p_a'?String(cur()?cur().p:''):ce.textContent,cb);return}
-  var b=e.target.closest('[data-p],[data-k],[data-sp],[data-sc],[data-st],[data-pay]');if(!b||b.classList.contains('off'))return;var d=b.dataset;
+  var b=e.target.closest('[data-p],[data-k],[data-sp],[data-sc],[data-st],[data-pay],[data-md]');if(!b||b.classList.contains('off'))return;var d=b.dataset;
  if(d.p){var pp=find(CS,d.p);fire('AddToCart',{content_ids:[d.p],content_name:pp.n,value:pp.p,currency:'DZD'});tog(d.p,true);draw();$('order').scrollIntoView();return}
  if(d.k){var tk=tier(+d.k);fire('AddToCart',{content_name:tk.n,value:tk.p,currency:'DZD'});if(d.k==4)sel.cs=CS.map(function(x){return x.id});draw();$('order').scrollIntoView();return}
- if(d.sp)tog(d.sp);if(d.sc){sel.c=d.sc;sel.pc=d.sc}if(d.st)sel.t=d.st;if(d.pay)sel.pay=d.pay;draw()});
+ if(d.sp)tog(d.sp);if(d.sc){sel.c=d.sc;sel.pc=d.sc}if(d.st)sel.t=d.st;if(d.pay)sel.pay=d.pay;if(d.md){sel.md=d.md;if(d.md=='d')sel.pay='ccp'}draw()});
 document.addEventListener('keydown',function(e){if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('.op[role=button],.op[role=checkbox]')){e.preventDefault();e.target.click()}});
 
 /* ---- الدفع: عند الاستلام أو بريدي موب / CCP (سعر الدورة فقط، والتوصيل عند الوصول) ---- */
-function pm(){var p=cur(),sh=sel.w?rate():0;
+function pm(){if(dv())sel.pay='ccp';var p=cur(),sh=sel.w&&!dv()?rate():0;
   var cod='تدفع نقداً لعامل التوصيل عند استلام الفلاشة: سعر الدورة + التوصيل.',
-      cc='حوّل سعر الدورة'+(p?' ('+m(p.p)+')':'')+' الآن وأرفق الوصل، وحقوق التوصيل'+(sh>0?' ('+m(sh)+')':'')+' تدفعها عند وصول الطلب.';
-  $('pm').innerHTML=[['cod','💵','الدفع عند الاستلام','<span class="bdg g">الأبسط</span>',cod],['ccp','📱','بريدي موب أو CCP','<span class="bdg a">بدون بطاقة بنكية</span>',cc]].map(function(x){
+      cc='حوّل سعر الدورة'+(p?' ('+m(p.p)+')':'')+' الآن وأرفق الوصل'+(dv()?'، وبعد التأكد منه يصلك رابط Google Drive على بريدك.':'، وحقوق التوصيل'+(sh>0?' ('+m(sh)+')':'')+' تدفعها عند وصول الطلب.');
+  $('pm').innerHTML=[['cod','💵','الدفع عند الاستلام','<span class="bdg g">الأبسط</span>',cod],['ccp','📱','بريدي موب أو CCP','<span class="bdg a">بدون بطاقة بنكية</span>',cc]].filter(function(x){return !dv()||x[0]=='ccp'}).map(function(x){
     return '<div class="op'+(sel.pay==x[0]?' on':'')+'" data-pay="'+x[0]+'" role="button" tabindex="0"><i class="ic">'+x[1]+'</i><span class="tx">'+x[2]+x[3]+'<small>'+x[4]+'</small></span></div>'}).join('');
   $('cp').className='pp'+(sel.pay=='ccp'?' on':'');
-  $('p_a').textContent=p?m(p.p):'—'}
+  $('p_a').textContent=p?m(p.p):'—';$('phn').style.display=dv()?'none':''}
 function cpy(v,b,t){function ok(){var o=b.textContent;b.textContent='تم ✓';setTimeout(function(){b.textContent=t||'نسخ'},1500)}
   function fb(){var a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
   try{navigator.clipboard.writeText(v).then(ok,fb)}catch(e){fb()}}
@@ -913,7 +921,7 @@ $('rf').addEventListener('change',function(){var f=this.files&&this.files[0];RC=
 function rcDrive(oid,rc){if(!rc)return Promise.resolve(false);var d=new URLSearchParams({rcOnly:'1',orderId:oid,rcMime:rc.mime,rcData:rc.b64}),n=0;
   function go(){return fetch(C.SHEET,{method:'POST',mode:'no-cors',body:d}).then(function(){return true},function(){return ++n<3?new Promise(function(r){setTimeout(r,1500*n)}).then(go):false})}return go()}
 function sendRc(o){if(!RC)return Promise.resolve(false);
-  return fetch('/api/receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:o.id,name:o.nm,phone:o.ph,course:o.course,amount:o.amount,due:o.due,wilaya:o.w,mime:RC.mime,filename:RC.name,file:RC.b64})})
+  return fetch('/api/receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:o.id,name:o.nm,phone:o.ph,course:o.course,amount:o.amount,due:o.due,wilaya:o.w,email:o.em||'',mime:RC.mime,filename:RC.name,file:RC.b64})})
    .then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)}).catch(function(){return false})}
 /* شريط الخطوات: يُضيء الخطوة الحالية */
 (function(){var L=document.querySelectorAll('#stp a'),S=[].slice.call(document.querySelectorAll('.fs'));
@@ -924,11 +932,11 @@ var icx=0;$('f').addEventListener('focusin',function(){if(!icx){icx=1;var pi=cur
 $('wl').addEventListener('change',function(){sel.w=this.value;draw()});
 /* ===== صفحة الشكر: ملء الشاشة + كونفيتي + 3 لغات ===== */
 var TH={
- ar:{t:'شكرًا لك! 🎉',s:'تم تسجيل طلبك بنجاح. سنتواصل معك قريبًا لتأكيد الطلب وترتيب التوصيل.',no:'رقم الطلب',cp:'نسخ',cd:'تم النسخ ✓',qty:'الكمية',dl:'التوصيل',tot:'المجموع',paid:'دفعته الآن',due:'تدفعه عند الوصول',opt:'اختياري',wa:'تأكيد الطلب عبر واتساب',bk:'العودة للصفحة الرئيسية',h:'للمنزل',o:'لمكتب الشركة',q1:'دورة واحدة',qn:function(n){return n+' دورات'},
+ ar:{s2:'تم تسجيل طلبك. سنراجع الوصل ثم نرسل لك رابط الدورة على بريدك الإلكتروني.',drv:'سيصلك رابط الدورة على هذا البريد بعد التأكد من الوصل.',t:'شكرًا لك! 🎉',s:'تم تسجيل طلبك بنجاح. سنتواصل معك قريبًا لتأكيد الطلب وترتيب التوصيل.',no:'رقم الطلب',cp:'نسخ',cd:'تم النسخ ✓',qty:'الكمية',dl:'التوصيل',tot:'المجموع',paid:'دفعته الآن',due:'تدفعه عند الوصول',opt:'اختياري',wa:'تأكيد الطلب عبر واتساب',bk:'العودة للصفحة الرئيسية',h:'للمنزل',o:'لمكتب الشركة',q1:'دورة واحدة',qn:function(n){return n+' دورات'},
   msg:function(o,tot){return 'السلام عليكم، أنا '+o.nm+'، سجّلت طلبي على الموقع (رقم الطلب: #'+o.oid+') وأودّ تأكيده. عدد الدورات: '+o.n+'، المجموع: '+tot+'.'}},
- fr:{t:'Merci ! 🎉',s:'Votre commande a bien été enregistrée. Nous vous contacterons très bientôt pour la confirmer et organiser la livraison.',no:'N° de commande',cp:'Copier',cd:'Copié ✓',qty:'Quantité',dl:'Livraison',tot:'Total',paid:'Payé maintenant',due:'À payer à la livraison',opt:'Facultatif',wa:'Confirmer la commande via WhatsApp',bk:'Retour à l’accueil',h:'à domicile',o:'au bureau',q1:'1 cours',qn:function(n){return n+' cours'},
+ fr:{s2:'Votre commande est enregistrée. Après vérification du reçu, nous vous enverrons le lien du cours par e-mail.',drv:'Le lien du cours vous sera envoyé à cet e-mail après vérification du reçu.',t:'Merci ! 🎉',s:'Votre commande a bien été enregistrée. Nous vous contacterons très bientôt pour la confirmer et organiser la livraison.',no:'N° de commande',cp:'Copier',cd:'Copié ✓',qty:'Quantité',dl:'Livraison',tot:'Total',paid:'Payé maintenant',due:'À payer à la livraison',opt:'Facultatif',wa:'Confirmer la commande via WhatsApp',bk:'Retour à l’accueil',h:'à domicile',o:'au bureau',q1:'1 cours',qn:function(n){return n+' cours'},
   msg:function(o,tot){return 'Bonjour, je suis '+o.nm+'. J’ai passé une commande sur le site (N° #'+o.oid+') et je souhaite la confirmer. Nombre de cours : '+o.n+', total : '+tot+'.'}},
- en:{t:'Thank you! 🎉',s:'Your order has been placed successfully. We will contact you shortly to confirm it and arrange delivery.',no:'Order number',cp:'Copy',cd:'Copied ✓',qty:'Quantity',dl:'Delivery',tot:'Total',paid:'Paid now',due:'Pay on delivery',opt:'Optional',wa:'Confirm order via WhatsApp',bk:'Back to home',h:'to home',o:'to office',q1:'1 course',qn:function(n){return n+' courses'},
+ en:{s2:'Your order is placed. After checking the receipt we will email you the course link.',drv:'The course link will be sent to this email after we verify the receipt.',t:'Thank you! 🎉',s:'Your order has been placed successfully. We will contact you shortly to confirm it and arrange delivery.',no:'Order number',cp:'Copy',cd:'Copied ✓',qty:'Quantity',dl:'Delivery',tot:'Total',paid:'Paid now',due:'Pay on delivery',opt:'Optional',wa:'Confirm order via WhatsApp',bk:'Back to home',h:'to home',o:'to office',q1:'1 course',qn:function(n){return n+' courses'},
   msg:function(o,tot){return 'Hello, I am '+o.nm+'. I placed an order on the website (order #'+o.oid+') and would like to confirm it. Courses: '+o.n+', total: '+tot+'.'}}
 };
 var cfRaf=0,thxLast=null;
@@ -938,12 +946,12 @@ function rcFbShow(o){var fb=$('rcfb');fb.className='rcfb on';$('rcw').href='http
   try{var fl=new File([Uint8Array.from(atob(RC.b64),function(ch){return ch.charCodeAt(0)})],RC.name,{type:RC.mime});if(navigator.canShare&&navigator.canShare({files:[fl]})){var sbn=$('rcs');sbn.style.display='';sbn.onclick=function(){navigator.share({files:[fl],text:'وصل دفع الطلب '+o.oid}).catch(function(){})}}}catch(x){}}
 function thxOpen(o){var L=thxLang(),T=TH[L],P=function(v){var s=m(v);return L=='ar'?s:s.replace(/دج/g,'DA')};
  thxLast=o;
- $('thxh').textContent=T.t;$('thxs').textContent=T.s;$('oidl').textContent=T.no;$('oid').textContent='#'+o.oid;$('cpy').textContent=T.cp;
- var wn=W[o.w-1],qt=o.n==1?T.q1:T.qn(o.n);
+ $('thxh').textContent=T.t;$('thxs').textContent=o.dg?T.s2:T.s;$('oidl').textContent=T.no;$('oid').textContent='#'+o.oid;$('cpy').textContent=T.cp;
+ var wn=o.dg?'Google Drive':W[o.w-1],qt=o.n==1?T.q1:T.qn(o.n);
  var h='<div><span>'+T.qty+'</span><b>'+esc(qt)+'</b></div>'
-  +'<div><span>'+T.dl+'</span><b>'+esc(o.co)+' · '+esc(o.t=='o'?T.o:T.h)+'<small>'+esc(wn)+' — '+esc(o.cm)+'</small></b></div>'
+  +(o.dg?'<div><span>Google Drive</span><b>'+esc(o.em)+'<small>'+esc(T.drv)+'</small></b></div>':'<div><span>'+T.dl+'</span><b>'+esc(o.co)+' · '+esc(o.t=='o'?T.o:T.h)+'<small>'+esc(wn)+' — '+esc(o.cm)+'</small></b></div>')
   +'<div class="tt"><span>'+T.tot+'</span><b>'+P(o.tot)+'</b></div>';
- if(o.cc)h+='<div><span>'+T.paid+'</span><b>'+P(o.paid)+'</b></div><div><span>'+T.due+'</span><b>'+P(o.due)+'</b></div>';
+ if(o.cc)h+='<div><span>'+T.paid+'</span><b>'+P(o.paid)+'</b></div>'+(o.dg?'':'<div><span>'+T.due+'</span><b>'+P(o.due)+'</b></div>');
  $('thxsum').innerHTML=h;
  $('thxo').textContent=T.opt;$('walt').textContent=T.wa;$('thxb').textContent=T.bk;
  $('wal').href='https://wa.me/'+C.WA+'?text='+encodeURIComponent(T.msg(o,P(o.tot)));
@@ -954,7 +962,7 @@ function thxOpen(o){var L=thxLang(),T=TH[L],P=function(v){var s=m(v);return L=='
  var th=$('thx');th.classList.add('on');th.scrollTop=0;document.body.style.overflow='hidden';
  try{th.setAttribute('tabindex','-1');th.focus({preventScroll:true})}catch(e){}
  cfStart()}
-function thxReset(){$('f').reset();sel.cs=[];sel.w='';sel.c='dhd';sel.pc='dhd';sel.t='h';sel.pay='cod';
+function thxReset(){$('f').reset();sel.cs=[];sel.w='';sel.c='dhd';sel.pc='dhd';sel.t='h';sel.pay='cod';sel.md='u';
  RC=null;rcBusy=0;$('rf').value='';rcShow();$('er').textContent='';icx=0;$('sb').disabled=false;draw()}
 function thxClose(){[].slice.call(document.querySelectorAll('.syncw')).forEach(function(e){e.remove()});$('thx').classList.remove('on');document.body.style.overflow='';cfStop();thxReset();window.scrollTo({top:0,behavior:'instant'})}
 $('thxb').addEventListener('click',thxClose);
@@ -996,26 +1004,28 @@ function syncWarn(oid,nm){var L=thxLang(),S={ar:'تعذّر تسجيل طلبك 
  var t=$('thxsum');if(t&&t.parentNode)t.parentNode.insertBefore(d,t.nextSibling)}
 $('f').addEventListener('submit',function(e){e.preventDefault();var er=$('er');er.textContent='';
   var nm=$('nm').value.trim(),ph=$('ph').value.replace(/[\s.-]/g,''),cmv=$('cm').value=='__o'?$('cmt').value.trim():$('cm').value;
-  var p=cur();if(!p)return er.textContent='اختر دورة واحدة على الأقل.';
+  var p=cur(),D=dv(),em=$('em').value.trim().toLowerCase();if(!p)return er.textContent='اختر دورة واحدة على الأقل.';
   if(nm.length<3)return er.textContent='اكتب اسمك واللقب.';
   if(!/^0[567]\d{8}$/.test(ph))return er.textContent='رقم الهاتف غير صحيح (مثال: 0550123456).';
-  if(!sel.w)return er.textContent='اختر الولاية.';
+  if(D){if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)||em.length>80)return er.textContent='اكتب بريدك الإلكتروني بشكل صحيح (مثال: name@gmail.com).'}
+  else{if(!sel.w)return er.textContent='اختر الولاية.';
   if(rate()<=0)return er.textContent='التوصيل غير متوفر بهذا الخيار في ولايتك. اختر خياراً آخر.';
-  if(!cmv)return er.textContent='اختر أو اكتب البلدية.';
-  var cc=sel.pay=='ccp';
+  if(!cmv)return er.textContent='اختر أو اكتب البلدية.'}
+  var cc=D||sel.pay=='ccp';
   if(cc&&rcBusy)return er.textContent='جارٍ تجهيز الوصل، انتظر لحظة ثم أعد المحاولة.';
   if(cc&&!RC)return er.textContent='أرفق وصل الدفع (صورة أو PDF) قبل إرسال الطلب.';
-  var c=co(),sh=rate(),tot=p.p+sh,dl=sel.t=='o'?'لمكتب التوصيل':'للمنزل',paid=cc?p.p:0,due=tot-paid;
+  var c=D?{n:'Google Drive'}:co(),sh=D?0:rate(),tot=p.p+sh,dl=D?'Google Drive':sel.t=='o'?'لمكتب التوصيل':'للمنزل',paid=cc?p.p:0,due=tot-paid;
   var ok_=oKey(nm,ph,p.ids.join('+')),bl=oCheck(ok_);if(bl>0)return er.textContent=oMsg(bl);
   var oid=genId();
-  var data={orderId:oid,items:p.items.join(' + '),fullName:nm,phone:ph,phone2:'',wilaya:W[sel.w-1],commune:cmv,delivery:dl,product:p.val,qty:String(p.ids.length),basePrice:String(p.sep||p.p),price:String(cc?0:p.p),deliveryCompany:c.n,shipping:String(sh),total:String(cc?sh:tot),
+  var WL=D?'Google Drive':W[sel.w-1],CM=D?'Google Drive':cmv;
+  var data={orderId:oid,items:p.items.join(' + '),fullName:nm,phone:ph,phone2:'',email:D?em:'',wilaya:WL,commune:CM,delivery:dl,product:p.val,qty:String(p.ids.length),basePrice:String(p.sep||p.p),price:String(cc?0:p.p),deliveryCompany:c.n,shipping:String(sh),total:String(cc?sh:tot),
     paymentMethod:cc?'بريدي موب / CCP':'الدفع عند الاستلام',paidNow:String(paid),dueOnDelivery:String(due),receipt:cc?'أُرسل عبر واتساب':''};
   var sb=$('sb');sb.disabled=true;
   /* فوري: تُعرض صفحة الشكر بمجرد النقر، ويُسجَّل الطلب في الخلفية مع إعادة محاولة تلقائية */
   oBump(ok_);
-  fire(C.PX_EVENT||'Purchase',{value:tot,currency:'DZD',content_ids:p.ids,content_name:p.n,content_type:'product',num_items:p.ids.length},{name:nm,phone:ph,wilaya:W[sel.w-1],commune:cmv});
-  thxOpen({oid:oid,nm:nm,n:p.ids.length,t:sel.t,co:c.n,w:sel.w,cm:cmv,tot:tot,paid:paid,due:due,cc:cc,rcOk:true,pn:p.n});
-  var rcP=cc?sendRc({id:oid,nm:nm,ph:ph,course:p.val,amount:p.p,due:due,w:W[sel.w-1]}):null;
+  fire(C.PX_EVENT||'Purchase',{value:tot,currency:'DZD',content_ids:p.ids,content_name:p.n,content_type:'product',num_items:p.ids.length},{name:nm,phone:ph,wilaya:WL,commune:CM});
+  thxOpen({oid:oid,nm:nm,dg:D,em:em,n:p.ids.length,t:sel.t,co:c.n,w:sel.w,cm:cmv,tot:tot,paid:paid,due:due,cc:cc,rcOk:true,pn:p.n});
+  var rcP=cc?sendRc({id:oid,nm:nm,ph:ph,course:p.val,amount:p.p,due:due,w:WL,em:em}):null;
   qAdd(data);
   var ordP=sendRetry(data,3).then(function(ok){if(ok)qDel(oid);else syncWarn(oid,nm);return ok});
   /* الوصل: واتساب أولاً؛ إن تعذّر يُحفظ تلقائياً في Google Drive (نسخة مضمونة) ولا يُطلب من الزبون شيء */
@@ -1036,7 +1046,7 @@ var D=[
 ["الدورات","Cours","Courses"],["الأستاذ","Formateur","Instructor"],["الآراء","Avis","Reviews"],["المحتوى","Contenu","Content"],["المتابعة","Suivi","Support"],["الأسئلة","Questions","FAQ"],
 ["اكتب الاسم واللقب","Saisissez votre nom et prénom","Enter your full name"],["مثال: 06xxxxxxxx","Ex. : 06xxxxxxxx","e.g. 06xxxxxxxx"],["رقم احتياطي","Numéro de secours","Backup number"],["اكتب اسم بلديتك","Saisissez le nom de votre commune","Type your commune name"],
 ["اطلب الآن","Commander","Order now"],["🔥 الأكثر مبيعاً","🔥 Meilleure vente","🔥 Best seller"],["الدورة الأكثر مبيعاً","Formation la plus vendue","Best-selling course"],
-["طلبها {0} طالب","Commandée par {0} étudiants","Ordered by {0} students"],["{0}% من الطلبات","{0}% des commandes","{0}% of orders"],["{0} طلب مسجّل","{0} commandes enregistrées","{0} orders placed"],["🔥 الأرقام تتكلم","🔥 Les chiffres parlent","🔥 The numbers speak"],["هكذا يختار الطلبة","Voici comment les étudiants choisissent","This is how students choose"],["دوراتهم","leurs formations","their courses"],["أرقام حقيقية من طلبات الموقع، تتحدّث تلقائياً","Chiffres réels issus des commandes du site, mis à jour automatiquement","Real figures from site orders, updated automatically"],["حصة كل دورة من الطلبات","Part de chaque cours dans les commandes","Share of orders per course"],["أكثر العروض اختياراً","Offres les plus choisies","Most chosen offers"],["الدورة وحدها","Un seul cours","Single course"],["🎓 دورات الأستاذ","🎓 Les cours du formateur","🎓 Courses by the instructor"],["🏗️ 11 سنة خبرة ميدانية","🏗️ 11 ans d'expérience terrain","🏗️ 11 years of field experience"],["🗣️ شرح باللهجة الجزائرية","🗣️ Explications en dialecte algérien","🗣️ Explained in Algerian dialect"],["📁 مشاريع حقيقية منجزة","📁 Vrais projets réalisés","📁 Real completed projects"],["🎓 دورات الأستاذ أمين بنقالة","🎓 Les formations du formateur Amin Bengalla","🎓 Courses by instructor Amin Bengalla"],["👆 اضغط على أي برنامج لتشاهد مجسّمه ثلاثي الأبعاد","👆 Cliquez sur un logiciel pour voir sa maquette 3D","👆 Tap a software to see its 3D model"],["اسحب للتدوير · مرّر أو اقرص للتكبير","Glissez pour tourner · molette ou pincement pour zoomer","Drag to rotate · scroll or pinch to zoom"],["تحليل إنشائي: تحت حمولة جانبية يتحرّك المبنى وتتلوّن العناصر حسب الإجهاد، من الأزرق الهادئ إلى الأحمر المُجهَد","Analyse structurelle : sous une charge latérale, le bâtiment bouge et chaque élément change de couleur selon sa contrainte, du bleu calme au rouge sollicité","Structural analysis: under lateral load the building sways and each member changes colour with its stress, from calm blue to stressed red"],["تسليح عارضة بيتون مسلّح: الحديد الطولي ثم الكمّات تُرسَم بالتسلسل مع الأبعاد والتسميات كما في مخطط التسليح","Ferraillage d'une poutre en béton armé : barres longitudinales puis cadres, avec cotes et annotations comme sur un plan de ferraillage","Reinforced concrete beam detailing: longitudinal bars then stirrups appear in sequence with dimensions and labels, as on a rebar drawing"],["هنغار معدني: الهياكل تُركَّب واحداً بعد الآخر، ثم المرابط والتغطية","Hangar métallique : les portiques se montent un à un, puis les pannes, le contreventement et la couverture","Steel hangar: frames are erected one by one, then purlins, bracing and cladding"],["اختارها {0} طالب","Choisi par {0} étudiants","Chosen by {0} students"],["🔥 الأكثر طلباً","🔥 Le plus demandé","🔥 Most ordered"],["☝️ الدورة وحدها","☝️ Un seul cours","☝️ Single course"],["{0} طلب","{0} commandes","{0} orders"],["توزيع الطلبات حسب العرض","Répartition des commandes par offre","Orders by offer"],
+["طلبها {0} طالب","Commandée par {0} étudiants","Ordered by {0} students"],["{0}% من الطلبات","{0}% des commandes","{0}% of orders"],["{0} طلب مسجّل","{0} commandes enregistrées","{0} orders placed"],["🔥 الأرقام تتكلم","🔥 Les chiffres parlent","🔥 The numbers speak"],["هكذا يختار الطلبة","Voici comment les étudiants choisissent","This is how students choose"],["دوراتهم","leurs formations","their courses"],["أرقام حقيقية من طلبات الموقع، تتحدّث تلقائياً","Chiffres réels issus des commandes du site, mis à jour automatiquement","Real figures from site orders, updated automatically"],["حصة كل دورة من الطلبات","Part de chaque cours dans les commandes","Share of orders per course"],["أكثر العروض اختياراً","Offres les plus choisies","Most chosen offers"],["الدورة وحدها","Un seul cours","Single course"],["🎓 دورات الأستاذ","🎓 Les cours du formateur","🎓 Courses by the instructor"],["🏗️ 11 سنة خبرة ميدانية","🏗️ 11 ans d'expérience terrain","🏗️ 11 years of field experience"],["🗣️ شرح باللهجة الجزائرية","🗣️ Explications en dialecte algérien","🗣️ Explained in Algerian dialect"],["📁 مشاريع حقيقية منجزة","📁 Vrais projets réalisés","📁 Real completed projects"],["🎓 دورات الأستاذ أمين بنقالة","🎓 Les formations du formateur Amin Bengalla","🎓 Courses by instructor Amin Bengalla"],["👆 اضغط على أي برنامج لتشاهد مجسّمه ثلاثي الأبعاد","👆 Cliquez sur un logiciel pour voir sa maquette 3D","👆 Tap a software to see its 3D model"],["اسحب للتدوير · مرّر أو اقرص للتكبير","Glissez pour tourner · molette ou pincement pour zoomer","Drag to rotate · scroll or pinch to zoom"],["تحليل إنشائي: تحت حمولة جانبية يتحرّك المبنى وتتلوّن العناصر حسب الإجهاد، من الأزرق الهادئ إلى الأحمر المُجهَد","Analyse structurelle : sous une charge latérale, le bâtiment bouge et chaque élément change de couleur selon sa contrainte, du bleu calme au rouge sollicité","Structural analysis: under lateral load the building sways and each member changes colour with its stress, from calm blue to stressed red"],["تسليح عارضة بيتون مسلّح: الحديد الطولي ثم الكمّات تُرسَم بالتسلسل مع الأبعاد والتسميات كما في مخطط التسليح","Ferraillage d'une poutre en béton armé : barres longitudinales puis cadres, avec cotes et annotations comme sur un plan de ferraillage","Reinforced concrete beam detailing: longitudinal bars then stirrups appear in sequence with dimensions and labels, as on a rebar drawing"],["هنغار معدني: الهياكل تُركَّب واحداً بعد الآخر، ثم المرابط والتغطية","Hangar métallique : les portiques se montent un à un, puis les pannes, le contreventement et la couverture","Steel hangar: frames are erected one by one, then purlins, bracing and cladding"],["كيف تريد استلام الدورة؟","Comment souhaitez-vous recevoir le cours ?","How do you want to receive the course?"],["فلاشة","Clé USB","USB flash drive"],["توصيل للمنزل أو المكتب","Livraison à domicile ou au bureau","Delivery to home or office"],["دورة مسجلة على Google Drive","Cours enregistré sur Google Drive","Course recorded on Google Drive"],["البريد الإلكتروني (Gmail)","E-mail (Gmail)","Email (Gmail)"],["سيصلك رابط Google Drive الخاص بالدورة على هذا البريد.","Le lien Google Drive du cours sera envoyé à cet e-mail.","The course's Google Drive link will be sent to this email."],["بعد التأكد منه يصلك رابط Google Drive على بريدك.","Après vérification, le lien Google Drive vous est envoyé par e-mail.","After verification, the Google Drive link is sent to your email."],["اكتب بريدك الإلكتروني بشكل صحيح (مثال: name@gmail.com).","Saisissez une adresse e-mail valide (ex : name@gmail.com).","Enter a valid email address (e.g. name@gmail.com)."],["اختارها {0} طالب","Choisi par {0} étudiants","Chosen by {0} students"],["🔥 الأكثر طلباً","🔥 Le plus demandé","🔥 Most ordered"],["☝️ الدورة وحدها","☝️ Un seul cours","☝️ Single course"],["{0} طلب","{0} commandes","{0} orders"],["توزيع الطلبات حسب العرض","Répartition des commandes par offre","Orders by offer"],
 ["🛒 اطلب الآن","🛒 Commander","🛒 Order now"],
 ["💾 دورات تطبيقية مسجلة في فلاشة","💾 Formations pratiques enregistrées sur clé USB","💾 Hands-on recorded courses on a USB drive"],
 ["حقيبة","Le pack de l’","The"],["المهندس","ingénieur","Engineer’s Pack"],["من الصفر إلى الاحتراف","de zéro à l’expertise","from zero to pro"],

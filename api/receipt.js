@@ -65,7 +65,8 @@ module.exports = async (req, res) => {
     'المدفوع: ' + amount + ' دج',
     'المتبقي عند الاستلام: ' + due + ' دج',
     'الولاية: ' + clean(b.wilaya, 40),
-  ].join('\n');
+    clean(b.email, 80) ? 'البريد: ' + clean(b.email, 80) : '',
+  ].filter(Boolean).join('\n');
 
   try {
     const fd = new FormData();

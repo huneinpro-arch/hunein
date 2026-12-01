@@ -25,6 +25,7 @@ function fields_(p, date, hasOffer) {
     'orderid': p.orderId || '', 'رقمالطلب': p.orderId || '',
     'name': p.fullName || '', 'الاسم': p.fullName || '',
     'phone': (p.phone || '') + (p.phone2 ? ' / ' + p.phone2 : ''), 'الهاتف': (p.phone || '') + (p.phone2 ? ' / ' + p.phone2 : ''),
+    'email': p.email || '', 'البريدالإلكتروني': p.email || '', 'الايميل': p.email || '',
     'wilaya': p.wilaya || '', 'الولاية': p.wilaya || '',
     'baladia': p.commune || '', 'commune': p.commune || '', 'البلدية': p.commune || '',
     'delivery': p.delivery || '', 'نوعالتوصيل': p.delivery || '',
@@ -66,10 +67,22 @@ function ensureNamePhone_(sh) {
   }
 }
 
+// يضيف عمود email بعد phone إن لم يكن موجوداً (مرة واحدة فقط)
+function ensureEmail_(sh) {
+  var heads = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(norm_);
+  if (heads.indexOf('email') > -1 || heads.indexOf('البريدالإلكتروني') > -1 || heads.indexOf('الايميل') > -1) return;
+  var at = Math.max(heads.indexOf('phone'), heads.indexOf('الهاتف'));
+  if (at < 0) at = sh.getLastColumn() - 1;
+  sh.insertColumnAfter(at + 1);
+  sh.getRange(1, at + 2).setValue('email');
+  sh.getRange(1, at + 2).setBackground(sh.getRange(1, at + 1).getBackground());
+}
+
 // ===== التحقق في الخادم (لا نثق بما يرسله المتصفح) =====
 var PHONE_RE_ = /^0[567]\d{8}$/;
 var ORDER_RE_ = /^HN-\d{6}-[A-Z2-9]{4}$/;
-var DELIVERY_OK_ = ['للمنزل', 'لمكتب التوصيل'];
+var DELIVERY_OK_ = ['للمنزل', 'لمكتب التوصيل', 'Google Drive'];
+var EMAIL_RE_ = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 var PAYMENT_OK_ = ['الدفع عند الاستلام', 'بريدي موب / CCP'];
 var RISKY_RE_ = /^[=+\-@\t\r]/; // نص يبدأ بهذه الرموز قد يُفسَّر كصيغة في الجدول
 
@@ -91,6 +104,7 @@ function validate_(raw) {
     fullName: txt_(raw.fullName, 80),
     phone: txt_(raw.phone, 10),
     phone2: txt_(raw.phone2, 10),
+    email: txt_(raw.email, 80).toLowerCase(),
     wilaya: txt_(raw.wilaya, 40),
     commune: txt_(raw.commune, 60),
     delivery: txt_(raw.delivery, 30),
@@ -113,6 +127,8 @@ function validate_(raw) {
   if (!p.wilaya || !p.commune) return null;
   if (DELIVERY_OK_.indexOf(p.delivery) < 0) return null;
   if (PAYMENT_OK_.indexOf(p.paymentMethod) < 0) return null;
+  if (p.delivery === 'Google Drive' && !EMAIL_RE_.test(p.email)) return null;
+  if (p.email && !EMAIL_RE_.test(p.email)) return null;
   return p;
 }
 
@@ -157,7 +173,7 @@ function doPost(e) {
     var p = validate_(raw);
     if (!p) return ContentService.createTextOutput('invalid');
     // اسم البلدية يُوحَّد مع قائمة DHD (فروق الحروف والشرطات فقط)؛ ولا يعطّل الطلب إن تعذّر
-    try { p.commune = dhdCommune_(p.wilaya, p.commune); } catch (errC) { Logger.log('commune normalize: ' + errC); }
+    try { if (p.delivery !== 'Google Drive') p.commune = dhdCommune_(p.wilaya, p.commune); } catch (errC) { Logger.log('commune normalize: ' + errC); }
     // يمنع التكرار: الموقع قد يعيد إرسال الطلب نفسه عند ضعف الشبكة (نفس رقم الطلب يُسجَّل مرة واحدة)
     var cache = CacheService.getScriptCache();
     if (cache.get('o_' + p.orderId)) return ContentService.createTextOutput('dup');
@@ -165,6 +181,7 @@ function doPost(e) {
     var sh = getSheet_();
     if (sh.getLastRow() === 0 || sh.getLastColumn() === 0) throw new Error('اكتب عناوين الأعمدة في الصف الأول من الجدول');
     ensureNamePhone_(sh);
+    ensureEmail_(sh);
     var cols = sh.getLastColumn();
 
     var heads = sh.getRange(1, 1, 1, cols).getValues()[0].map(norm_);
