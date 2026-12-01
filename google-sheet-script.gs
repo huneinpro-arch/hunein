@@ -78,6 +78,25 @@ function ensureEmail_(sh) {
   sh.getRange(1, at + 2).setBackground(sh.getRange(1, at + 1).getBackground());
 }
 
+// شغّلها مرة واحدة يدوياً: تنشئ عمود email في Processing Orders (بعد phone) وفي Management (العمود 45)
+// ملاحظة: في سكربت Management يجب أن يحتوي COLUMN_MAP على  "email": "email"
+function setupEmailColumns() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var po = ss.getSheetByName('Processing Orders');
+  var hs = po.getRange(1, 1, 1, po.getLastColumn()).getValues()[0].map(norm_);
+  var ei = hs.indexOf('email'), pi = hs.indexOf('phone');
+  if (ei > -1 && pi > -1 && ei !== pi + 1 && po.getLastRow() > 1 && po.getRange(2, ei + 1, po.getLastRow() - 1, 1).getValues().every(function (r) { return r[0] === ''; })) po.deleteColumn(ei + 1);
+  ensureEmail_(po);
+  var mg = ss.getSheetByName('Management');
+  var EMAIL_COL = 45;
+  if (mg.getMaxColumns() < EMAIL_COL) mg.insertColumnsAfter(mg.getMaxColumns(), EMAIL_COL - mg.getMaxColumns());
+  var cell = mg.getRange(5, EMAIL_COL);
+  if (String(cell.getValue() || '').trim() !== 'email') {
+    cell.setValue('email').setFontWeight('bold').setBackground('#1e293b').setFontColor('#ffffff').setHorizontalAlignment('center');
+  }
+  mg.setColumnWidth(EMAIL_COL, 230);
+}
+
 // ===== التحقق في الخادم (لا نثق بما يرسله المتصفح) =====
 var PHONE_RE_ = /^0[567]\d{8}$/;
 var ORDER_RE_ = /^HN-\d{6}-[A-Z2-9]{4}$/;
