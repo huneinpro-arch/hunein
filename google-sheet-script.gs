@@ -834,9 +834,9 @@ function courseIds_(s) {
   return Object.keys(ids);
 }
 function statsJson_() {
-  var cache = CacheService.getScriptCache(), hit = cache.get('stats_v2');
+  var cache = CacheService.getScriptCache(), hit = cache.get('stats_v3');
   if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
-  var out = { ok: 1, total: 0, c: { rsa: 0, acd: 0, cmh: 0, cad: 0 }, k: { 1: 0, 2: 0, 3: 0, 4: 0 }, t: Date.now() };
+  var out = { ok: 1, total: 0, ab: 0, c: { rsa: 0, acd: 0, cmh: 0, cad: 0 }, k: { 1: 0, 2: 0, 3: 0, 4: 0 }, t: Date.now() };
   var sh = getSheet_(), last = sh.getLastRow();
   if (last >= 2) {
     var heads = headsOf_(sh);
@@ -847,7 +847,9 @@ function statsJson_() {
     data.forEach(function (r) {
       var st = cs > -1 ? String(r[cs]) : '', nm = cn > -1 ? String(r[cn]) : '';
       if (STATS_EXCLUDE_.test(st) || /تجريب/.test(nm)) return;           // ملغى/مرتجع/طلب تجريبي لا يُحتسب
-      var ids = courseIds_((ci > -1 && r[ci]) ? r[ci] : (cp > -1 ? r[cp] : ''));
+      var txt = (ci > -1 && r[ci]) ? r[ci] : (cp > -1 ? r[cp] : '');
+      if (/autobat/i.test(String(txt))) out.ab++;                          // اشتراكات Autobat (وحده أو مع دورات)
+      var ids = courseIds_(txt);
       if (!ids.length) return;
       out.total++;
       out.k[Math.min(ids.length, 4)]++;
@@ -855,7 +857,7 @@ function statsJson_() {
     });
   }
   var js = JSON.stringify(out);
-  cache.put('stats_v2', js, 600);
+  cache.put('stats_v3', js, 600);
   return ContentService.createTextOutput(js).setMimeType(ContentService.MimeType.JSON);
 }
 
