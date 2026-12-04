@@ -3,12 +3,18 @@
 //   WA_TOKEN      = رمز الوصول الدائم (System User token) لتطبيق واتساب
 //   WA_PHONE_ID   = Phone Number ID لرقم واتساب للأعمال المرسِل
 //   OWNER_PHONE   = رقمك الذي يستقبل الوصولات بصيغة دولية بدون +، مثال: 213550123456
+// وإن وُجد (اختياري، موصى به — يصل فوراً دون قيد 24 ساعة):
+//   TG_TOKEN      = رمز بوت تلغرام من @BotFather
+//   TG_CHAT_ID    = معرّف محادثتك مع البوت (رقم)
+// يكفي واحد من الاثنين (تلغرام أو واتساب) ليُعتبر الوصل مُرسلاً.
 // ملاحظة: واتساب يسمح بإرسال صورة/ملف حر فقط خلال 24 ساعة من آخر رسالة أرسلتها أنت إلى رقم الأعمال.
 const { hostAllowed, clientIp, allow } = require('../lib/guard');
 
 const WA_TOKEN = process.env.WA_TOKEN;
 const PHONE_ID = process.env.WA_PHONE_ID;
 const OWNER = String(process.env.OWNER_PHONE || '').replace(/\D/g, '');
+const TG_TOKEN = process.env.TG_TOKEN;
+const TG_CHAT = String(process.env.TG_CHAT_ID || '').trim();
 const V = 'v21.0';
 const MAX_BYTES = 3 * 1024 * 1024;
 const MIMES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
@@ -35,7 +41,8 @@ module.exports = async (req, res) => {
   if (!hostAllowed(req)) return res.status(403).json({ ok: false });
   // حدّ صارم: وصل واحد حقيقي لكل طلب؛ نسمح بـ 15 كل 10 دقائق لكل عنوان لأن عنوان الجوال قد يشاركه كثيرون
   if (!allow('receipt:' + clientIp(req), 15, 10 * 60 * 1000)) return res.status(429).json({ ok: false });
-  if (!WA_TOKEN || !PHONE_ID || !OWNER) return res.status(500).json({ ok: false });
+  const waOn = !!(WA_TOKEN && PHONE_ID && OWNER), tgOn = !!(TG_TOKEN && TG_CHAT);
+  if (!waOn && !tgOn) return res.status(500).json({ ok: false });
 
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
@@ -68,28 +75,42 @@ module.exports = async (req, res) => {
     clean(b.email, 80) ? 'البريد: ' + clean(b.email, 80) : '',
   ].filter(Boolean).join('\n');
 
-  try {
+  async function sendWA() {
     const fd = new FormData();
     fd.append('messaging_product', 'whatsapp');
     fd.append('type', mime);
     fd.append('file', new Blob([buf], { type: mime }), filename);
     const up = await fetch(`https://graph.facebook.com/${V}/${PHONE_ID}/media`, { method: 'POST', headers: { Authorization: 'Bearer ' + WA_TOKEN }, body: fd });
     const upj = await up.json().catch(() => ({}));
-    if (!up.ok || !upj.id) {
-      console.error('receipt: media upload failed', up.status, upj.error && upj.error.message); // التفاصيل في سجلات Vercel فقط
-      return res.status(502).json({ ok: false, error: 'media upload failed' });
-    }
-
+    if (!up.ok || !upj.id) { console.error('receipt: wa media upload failed', up.status, upj.error && upj.error.message); return false; }
     const isImg = mime.startsWith('image/');
     const msg = { messaging_product: 'whatsapp', to: OWNER, type: isImg ? 'image' : 'document' };
     msg[msg.type] = isImg ? { id: upj.id, caption } : { id: upj.id, caption, filename };
     const sd = await fetch(`https://graph.facebook.com/${V}/${PHONE_ID}/messages`, { method: 'POST', headers: { Authorization: 'Bearer ' + WA_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify(msg) });
     const sdj = await sd.json().catch(() => ({}));
-    if (!sd.ok) {
-      console.error('receipt: send failed', sd.status, sdj.error && sdj.error.message);
-      return res.status(502).json({ ok: false, error: 'send failed' });
-    }
-    return res.status(200).json({ ok: true });
+    if (!sd.ok) { console.error('receipt: wa send failed', sd.status, sdj.error && sdj.error.message); return false; }
+    return true;
+  }
+
+  async function sendTG() {
+    const isImg = mime.startsWith('image/');
+    const fd = new FormData();
+    fd.append('chat_id', TG_CHAT);
+    fd.append('caption', caption.slice(0, 1000));
+    fd.append(isImg ? 'photo' : 'document', new Blob([buf], { type: mime }), filename);
+    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/${isImg ? 'sendPhoto' : 'sendDocument'}`, { method: 'POST', body: fd });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) { console.error('receipt: tg send failed', r.status, j.description); return false; }
+    return true;
+  }
+
+  try {
+    const jobs = [];
+    if (tgOn) jobs.push(sendTG().catch(() => { console.error('receipt: tg error'); return false; }));
+    if (waOn) jobs.push(sendWA().catch(() => { console.error('receipt: wa error'); return false; }));
+    const results = await Promise.all(jobs);
+    if (results.some(Boolean)) return res.status(200).json({ ok: true });
+    return res.status(502).json({ ok: false, error: 'send failed' });
   } catch (e) {
     console.error('receipt: upstream error');
     return res.status(502).json({ ok: false, error: 'upstream error' });
