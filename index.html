@@ -520,6 +520,56 @@ body.m3o{overflow:hidden}
 .bs1{margin-top:14px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,194,26,.14),rgba(47,128,255,.08));border:1px solid rgba(255,194,26,.4);color:#ffe9a8;font-weight:700;font-size:14.5px;line-height:1.7;width:fit-content;max-width:100%}
 .bs1[hidden]{display:none}.bs1 .k{display:block;color:var(--am2);font-size:12.5px;font-weight:800}
 .bs1 .v{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.bs1 em{font-style:normal;color:#fff;font-weight:900;font-size:16px}
+
+/* ===== Autobat ===== */
+#autobat{padding:76px 0;background:radial-gradient(900px 420px at 80% 0,rgba(59,140,255,.14),transparent 60%),var(--bg)}
+.opab{border-color:rgba(255,70,60,.55)!important;background:rgba(255,50,60,.07)!important}.opab.on{box-shadow:0 0 22px rgba(255,70,60,.45)}
+.upp.drvn{display:block;font-size:15px;line-height:1.8;color:#9fe8ff}
+.abcard{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.abcard{position:relative;border:0!important;background:linear-gradient(160deg,#2a0610,#120410 60%,#1a0508)!important;isolation:isolate;overflow:visible;transition:transform .3s,box-shadow .3s;box-shadow:0 0 28px rgba(255,40,60,.25),0 18px 50px rgba(0,0,0,.4);animation:abpulse 2.8s ease-in-out infinite}
+@keyframes abpulse{50%{box-shadow:0 0 60px rgba(255,60,50,.5),0 18px 50px rgba(0,0,0,.4)}}
+.abcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--abang,0deg),#ff1744,#ff8a3d,#ffd166,#ff3d5a,#ff1744);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:abspin 5s linear infinite;pointer-events:none;z-index:-1}
+@property --abang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes abspin{to{--abang:360deg}}
+.abcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--mx,85%) var(--my,0%),rgba(255,80,60,.38),transparent 65%);pointer-events:none;z-index:-1;transition:opacity .3s;opacity:.7}
+.abcard:hover{transform:translateY(-4px);box-shadow:0 0 80px rgba(255,60,50,.65),0 24px 60px rgba(0,0,0,.45);animation:none}
+.abcard:hover::after{opacity:1}
+.abico{display:grid;place-items:center;filter:drop-shadow(0 0 14px rgba(255,70,50,.8));animation:abfl 3.2s ease-in-out infinite}
+@keyframes abfl{50%{transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 0 24px rgba(255,120,60,1))}}
+.abrb{position:absolute;top:-13px;inset-inline-start:22px;padding:4px 14px;border-radius:99px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(90deg,#ff1744,#ff7a2f);box-shadow:0 0 22px rgba(255,60,50,.7);animation:abblink 1.6s ease-in-out infinite}
+@keyframes abblink{50%{box-shadow:0 0 34px rgba(255,120,60,1);filter:brightness(1.2)}}
+.abcard .st{color:#ffb199;font-weight:800}
+.abcard .pr strong{background:linear-gradient(90deg,#ffd166,#ff5a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.abcard .btn.bp{background:linear-gradient(135deg,#ff2d4a,#ff8a3d);color:#fff;box-shadow:0 0 26px rgba(255,60,50,.55)}
+.abcard .btn.bp:hover{box-shadow:0 0 44px rgba(255,100,60,.95);filter:brightness(1.1)}
+@media(prefers-reduced-motion:reduce){.abcard,.abcard::before,.abico,.abrb{animation:none}}
+.abg{display:grid;grid-template-columns:1fr;gap:26px;align-items:start;margin-bottom:34px}
+@media(min-width:960px){.abg{grid-template-columns:1.05fr 1fr}}
+.abc{border:1px solid var(--ln);border-radius:28px;padding:26px;background:linear-gradient(180deg,rgba(15,33,80,.85),rgba(6,15,53,.9));box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.abh{display:flex;align-items:center;gap:16px;margin-bottom:14px}.abh h3{margin:0;font-size:30px;font-weight:900;letter-spacing:.5px}.abh small{color:var(--mut);font-weight:700}
+.abic{width:72px;height:72px;flex:0 0 72px;filter:drop-shadow(0 10px 22px rgba(59,140,255,.45))}
+.abd{color:#dbe6ff;line-height:1.95;margin:0 0 16px;font-weight:600}
+.abl{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.abl li{display:grid;grid-template-columns:34px auto 1fr;align-items:center;gap:6px 10px;padding:11px 14px;border-radius:16px;background:rgba(59,140,255,.07);border:1px solid rgba(110,150,255,.16)}
+.abl li i{font-style:normal;font-size:21px;grid-row:span 2}.abl li b{font-weight:900}.abl li span{grid-column:2/4;color:var(--mut);font-size:14.5px;line-height:1.7}
+.abt{margin-bottom:18px}.abt>span{display:block;font-weight:800;color:var(--am2);margin-bottom:8px;font-size:14px}
+.abch{display:flex;flex-wrap:wrap;gap:8px}.abch em{font-style:normal;direction:ltr;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,194,26,.4);background:rgba(255,194,26,.08);color:var(--am2)}
+.abp{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px;border-radius:20px;border:1px solid rgba(255,194,26,.45);background:rgba(255,194,26,.07)}
+.abp small{display:block;color:var(--mut);font-weight:700}.abp b{font-size:28px;font-weight:900;color:var(--am2)}
+.abn{margin:14px 2px 0;color:var(--mut);font-size:14px;line-height:1.8}
+.abcw{position:relative;direction:ltr}
+.abcar{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;-webkit-overflow-scrolling:touch}.abcar::-webkit-scrollbar{display:none}
+.abs{flex:0 0 100%;scroll-snap-align:center;margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--ln);background:#060f35;aspect-ratio:1400/745;position:relative;cursor:zoom-in}
+.abs img{width:100%;height:100%;object-fit:cover;display:block;background:#050c29}
+.abs.ph{cursor:default;display:flex;flex-direction:column}
+.abs.ph .tb{height:30px;background:#0f2150;display:flex;align-items:center;gap:6px;padding:0 12px}.abs.ph .tb i{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.abs.ph .tb i:nth-child(2){background:#ffc21a}.abs.ph .tb i:nth-child(3){background:#39ee6b}
+.abs.ph .bd{flex:1;display:grid;place-items:center;color:var(--mut);font-weight:800;background:repeating-linear-gradient(135deg,rgba(59,140,255,.06) 0 14px,transparent 14px 28px)}
+.abcn{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.abcn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:rgba(59,140,255,.12);color:#fff;font-size:24px;line-height:1;cursor:pointer}.abcn button:hover{background:rgba(59,140,255,.3)}
+.abdt{display:flex;gap:8px}.abdt i{width:9px;height:9px;border-radius:50%;background:rgba(163,179,217,.35);transition:.2s}.abdt i{cursor:pointer}.abdt i.on{width:26px;border-radius:9px;background:var(--am)}.abcw.playing .abdt i.on{background:linear-gradient(90deg,#ff2d4a,#ff8a3d);background-size:200% 100%;animation:abpr 4s linear}@keyframes abpr{from{background-position:100% 0}to{background-position:0 0}}
+.abbox{position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,.92);display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}.abbox.on{display:flex}.abbox img{max-width:100%;max-height:100%;border-radius:14px}
+.abform{max-width:760px;margin:0 auto;padding:26px}.abform h3{margin:0 0 16px;font-size:22px;font-weight:900}
+.abform .pp h4{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -571,9 +621,31 @@ body.m3o{overflow:hidden}
 <div class="g3" id="packs"></div>
 <div class="sub3" style="margin-top:44px">الدورات المتوفرة — 5,000 دج للدورة</div>
 <div class="g2" id="singles"></div>
+<div class="card rv abcard"><span class="abrb">✨ جديد · فريد من نوعه</span><div class="chd"><i class="abico" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44"><defs><linearGradient id="abg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1744"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#abg2)"/><path d="M14 48V26M32 48V14M50 48V26M14 26h36M14 37h36M10 48h44" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="14" r="3.5" fill="#fff"/></svg></i><div><h3>برنامج Autobat</h3><div class="st">🆕 برنامج جديد · اشتراك سنوي</div></div></div><p class="dsc" style="flex:1">برنامج جزائري يقرأ نموذج Robot أو ETABS، ويُخرج مذكرة حساب Word ومخططات تسليح جاهزة وفق RPA 2024 وCBA 93.</p><a href="#autobat" style="color:var(--bl2);font-weight:700;font-size:14px">📋 شاهد تفاصيل البرنامج</a><div class="pr"><strong>5,000 <i>دج</i></strong><span class="sv">اشتراك سنوي</span></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
 </div></section>
 
 
+
+<section id="autobat"><div class="c">
+<div class="sh rv"><span class="kick">🆕 برنامج جديد</span><h2>برنامج <em>Autobat</em> للمهندسين</h2><p>برنامج جزائري لمكاتب الدراسات، يجمع مراحل الدراسة الإنشائية لمبنى من الخرسانة المسلحة في واجهة واحدة.</p></div>
+<div class="abg rv">
+<div class="abc">
+<div class="abh"><svg class="abic" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="abg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b8cff"/><stop offset="1" stop-color="#0b2a7a"/></linearGradient></defs><rect width="96" height="96" rx="24" fill="url(#abg1)"/><path d="M20 70V34M48 70V22M76 70V34M20 34h56M20 52h56M14 70h68" stroke="#ffd24a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/><text x="48" y="88" text-anchor="middle" font-family="Cairo,Arial,sans-serif" font-weight="900" font-size="15" fill="#fff">AB</text></svg><div><h3>Autobat</h3><small>برنامج الدراسة الإنشائية الجزائري</small></div></div>
+<p class="abd">يقرأ البرنامج نموذج Robot أو ETABS مباشرة، ويطبّق النظام الجزائري المضاد للزلازل RPA 2024 وقواعد الخرسانة المسلحة CBA 93، ثم يُخرج مذكرة حساب Word ومخططات تسليح جاهزة.</p>
+<ul class="abl">
+<li><i>⏱️</i><b>ربح الوقت</b><span>قراءة آلية للقوى والعناصر من النموذج بدل النقل اليدوي.</span></li>
+<li><i>✅</i><b>أخطاء أقل</b><span>تحقق آلي من النموذج قبل الحساب.</span></li>
+<li><i>📄</i><b>مذكرة حساب جاهزة</b><span>مذكرة Word موحّدة بالمعادلات والجداول والتحققات.</span></li>
+<li><i>🧩</i><b>كل شيء في مكان واحد</b><span>عشر وحدات متكاملة من النموذج إلى المخططات.</span></li>
+</ul>
+<div class="abt"><span>مطابق للتنظيم الجزائري</span><div class="abch"><em>RPA 2024</em><em>CBA 93</em><em>BAEL 91</em><em>DTR B.C 2.2</em><em>DTR B.C 2.42</em><em>DTR B.C 2.331</em></div></div>
+<div class="abp"><div><small>اشتراك سنوي</small><b id="abpr">5,000 دج</b></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
+<p class="abn">📩 تضيفه لطلبك مع الدورات أو لوحده. بعد التأكد من الوصل يصلك رابط Google Drive على بريدك.</p>
+</div>
+<div class="abcw"><div class="abcar" id="abcar" aria-label="لقطات من البرنامج"></div><div class="abcn"><button type="button" id="abpv" aria-label="السابق">‹</button><div class="abdt" id="abdt"></div><button type="button" id="abnx" aria-label="التالي">›</button></div></div>
+</div>
+
+</div></section>
 
 <section id="fb"><div class="c">
 <div class="sh rv"><span class="kick">شهادات العملاء</span><h2>ماذا قال <em>من سبقوك؟</em></h2><p>استمع لشهادات العملاء، واطّلع على ما كتبوه في تعليقاتهم على صفحة حنين.</p></div>
@@ -741,7 +813,10 @@ function m(n){return Number(n).toLocaleString('en')+' دج'}
 function find(a,id){return a.filter(function(x){return x.id==id})[0]}
 function tier(k){return PK.filter(function(t){return t.k==k})[0]}
 /* الطلب الحالي من الدورات المختارة: دورة واحدة بسعرها، أو حقيبة حسب العدد */
-function cur(){var p=cur0();if(!p||!dv())return p;var q={};for(var a in p)q[a]=p[a];q.p=Math.max(0,p.p-DRV);q.val=p.val+' (Google Drive)';return q}
+function cur(){var p=cur0(),q=null;if(p){q={};for(var a in p)q[a]=p[a];if(dv()){q.p=Math.max(0,p.p-DRV);q.val=p.val+' (Google Drive)'}}
+ if(sel.ab){if(!q)q={id:'autobat',n:'Autobat (اشتراك سنوي)',val:'برنامج Autobat — اشتراك سنوي (Google Drive)',p:ABP,ids:['autobat'],items:['Autobat (اشتراك سنوي)']};
+  else{q.n=q.n+' + Autobat';q.val=q.val+' + Autobat (اشتراك سنوي)';q.p=q.p+ABP;if(q.sep)q.sep+=ABP;q.ids=q.ids.concat(['autobat']);q.items=q.items.concat(['Autobat (اشتراك سنوي)'])}}
+ return q}
 function cur0(){var cs=CS.filter(function(x){return sel.cs.indexOf(x.id)>-1}),n=cs.length;if(!n)return null;
  var ids=cs.map(function(x){return x.id}),items=cs.map(function(x){return x.n});
  if(n==1)return {id:ids[0],n:cs[0].n,val:cs[0].val,p:cs[0].p,ids:ids,items:items};
@@ -818,7 +893,7 @@ var FQ=[['ما هو محتوى دورة Robot حسب RPA 2024؟','Modélisation 
 $('fq').innerHTML=FQ.map(function(q,i){return '<details'+(i==0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p>'+(q[2]?'<div class="ap" id="ap3"></div>':'')+'</details>'}).join('');
 mkPlayer($('ap3'),AUD.who,'🎧 استمع للجواب');
 /* ---- النموذج ---- */
-var sel={cs:[],w:'',c:'dhd',pc:'dhd',t:'h',pay:'cod',md:'u'};
+var sel={cs:[],w:'',c:'dhd',pc:'dhd',t:'h',pay:'cod',md:'u',ab:false};var ABP=5000;
 var DRV=700;function dv(){return !!sel&&sel.md=='d'}
 $('wl').innerHTML+=W.map(function(n,i){return '<option value="'+(i+1)+'">'+('0'+(i+1)).slice(-2)+' - '+n+'</option>'}).join('');
 function co(){return find(CO,sel.c)}
@@ -844,7 +919,7 @@ function draw(){
  if(lastMd!==sel.md){lastMd=sel.md;renderCards()}
  if(sel.w){var r0=rt(sel.pc,sel.w);if(r0.o>0||r0.h>0)sel.c=sel.pc;else{var f=CO.filter(function(c){var r=rt(c.id,sel.w);return r.o>0||r.h>0})[0];if(f)sel.c=f.id}
   if(pr(sel.c,sel.w,sel.t)<=0){var al=sel.t=='h'?'o':'h';if(pr(sel.c,sel.w,al)>0)sel.t=al}}
- var allOn=sel.cs.length==CS.length;$('pl').innerHTML='<div class="op opall'+(allOn?' on':'')+'" data-all="1" role="checkbox" aria-checked="'+allOn+'" tabindex="0"><i class="ic">🎓</i><span class="tx">اختر كل الدورات<small>بضغطة وحدة تختار كل الدورات</small></span><i class="bx">'+(allOn?'✓':'')+'</i></div>'+CS.slice().sort(function(a,b){return b.p-a.p}).map(function(x){var on=sel.cs.indexOf(x.id)>-1;return '<div class="op'+(on?' on':'')+'" data-sp="'+x.id+'" role="checkbox" aria-checked="'+on+'" tabindex="0"><i class="ic">'+ICN[x.id]+'</i><span class="tx">'+esc(x.n)+'<small>'+(dv()?'دورة مسجلة على Google Drive':'دورة مسجلة في فلاشة')+'</small></span><b>'+(dv()?'<s class="was">'+m(x.p)+'</s>'+m(Math.max(0,x.p-DRV)):m(x.p))+'</b><i class="bx">'+(on?'✓':'')+'</i></div>'}).join('');
+ var allOn=sel.cs.length==CS.length;$('pl').innerHTML='<div class="op opall'+(allOn?' on':'')+'" data-all="1" role="checkbox" aria-checked="'+allOn+'" tabindex="0"><i class="ic">🎓</i><span class="tx">اختر كل الدورات<small>بضغطة وحدة تختار كل الدورات</small></span><i class="bx">'+(allOn?'✓':'')+'</i></div>'+CS.slice().sort(function(a,b){return b.p-a.p}).map(function(x){var on=sel.cs.indexOf(x.id)>-1;return '<div class="op'+(on?' on':'')+'" data-sp="'+x.id+'" role="checkbox" aria-checked="'+on+'" tabindex="0"><i class="ic">'+ICN[x.id]+'</i><span class="tx">'+esc(x.n)+'<small>'+(dv()?'دورة مسجلة على Google Drive':'دورة مسجلة في فلاشة')+'</small></span><b>'+(dv()?'<s class="was">'+m(x.p)+'</s>'+m(Math.max(0,x.p-DRV)):m(x.p))+'</b><i class="bx">'+(on?'✓':'')+'</i></div>'}).join('')+'<div class="op opab'+(sel.ab?' on':'')+'" data-ab="1" role="checkbox" aria-checked="'+sel.ab+'" tabindex="0"><i class="ic">🧮</i><span class="tx">برنامج Autobat<small>اشتراك سنوي · على Google Drive فقط</small></span><b>'+m(ABP)+'</b><i class="bx">'+(sel.ab?'✓':'')+'</i></div>';
  tr();
  $('md').innerHTML=[['u','💾','فلاشة','توصيل للمنزل أو المكتب'],['d','☁️','Google Drive','رابط على بريدك، بدون توصيل','💰 تربح '+m(DRV)+' في جيبك']].map(function(x){return '<div class="op'+(sel.md==x[0]?' on':'')+'" data-md="'+x[0]+'" role="button" tabindex="0"><i class="ic">'+x[1]+'</i><span class="tx">'+x[2]+'<small>'+x[3]+'</small>'+(x[4]?'<em class="sv7">'+x[4]+'</em>':'')+'</span></div>'}).join('');
  $('s3').style.display=dv()?'none':'';$('emw').style.display=dv()?'':'none';var s3l=document.querySelector('#stp a[href="#s3"]');if(s3l)s3l.style.display=dv()?'none':'';
@@ -875,13 +950,14 @@ function cm(){var s=$('cm'),tx=$('cmt'),nt=$('nt'),keep=s.value;
  }else{fill(lst(),false);if(!CMC[w])cmGet(w,function(d){if(d&&sel.w==w&&sel.t!='h')cmRelabel()})}
  nt.textContent=home?'اختر بلديتك':'📍 تظهر هنا البلديات التي بها مكاتب '+co().n+' في هذه الولاية.'}
 /* شريط الحقيبة: يبيّن الحقيبة الحالية والدورة التالية التي تفتح حقيبة أكبر */
-function tr(){var n=sel.cs.length,t=tier(n),nx=tier(n+1),p=cur0(),h='',up='';
+function tr(){var d=dv()?DRV:0,n=sel.cs.length,t=tier(n),nx=tier(n+1),p=cur0(),h='',up='';
  /* عرض الإغراء: كم تكلف الدورة الإضافية فعلاً، وكم يربح الزبون في جيبه */
- if(n&&nx){var sep=(n+1)*5000;up='<div class="up"><span class="ut">🔥 عرض خاص لك</span>أضف '+['','دورة ثانية','دورة ثالثة','الدورة الرابعة'][n]+' بـ <b>'+m(nx.p-p.p)+' فقط</b> بدل '+m(5000)+'، وتأخذ <b>'+nx.n+' '+'⭐'.repeat(nx.st)+'</b><span class="upp">بـ <strong>'+m(nx.p)+'</strong> بدل <s>'+m(sep)+'</s></span><em>💰 تربح '+m(sep-nx.p)+' في جيبك!</em></div>'}
- if(!n)h='👆 اختر الدورات اللي تحبها: <b>دورتان</b> = حقيبة المهندس ('+m(tier(2).p)+')، <b>3 دورات</b> = حقيبة المهندس برو ('+m(tier(3).p)+')، <b>الدورات الأربع</b> = حقيبة المهندس PROMAX ('+m(tier(4).p)+').';
- else if(n==1)h='اخترت دورة واحدة: <b>'+m(p.p)+'</b>'+up;
- else h='🎁 مبروك! اخترت '+n+' دورات = <b>'+t.n+' '+'⭐'.repeat(t.st)+'</b><span class="upp">بـ <strong>'+m(t.p)+'</strong> بدل <s>'+m(p.sep)+'</s></span><em>ربحت '+m(p.sep-t.p)+' في جيبك</em>'+up;
- if(dv()&&n)h+='<span class="upp">☁️ على Google Drive: خصم <strong>'+m(DRV)+'</strong> على الطلب (في كل عرض)، الدفع بريدي موب / CCP فقط.</span>';
+ if(n&&nx){var sep=(n+1)*5000;up='<div class="up"><span class="ut">🔥 عرض خاص لك</span>أضف '+['','دورة ثانية','دورة ثالثة','الدورة الرابعة'][n]+' بـ <b>'+m(nx.p-p.p)+' فقط</b> بدل '+m(5000)+'، وتأخذ <b>'+nx.n+' '+'⭐'.repeat(nx.st)+'</b><span class="upp">بـ <strong>'+m(nx.p-d)+'</strong> بدل <s>'+m(sep)+'</s></span><em>💰 تربح '+m(sep-nx.p+d)+' في جيبك!</em></div>'}
+ if(!n)h='👆 اختر الدورات اللي تحبها: <b>دورتان</b> = حقيبة المهندس ('+m(tier(2).p-d)+')، <b>3 دورات</b> = حقيبة المهندس برو ('+m(tier(3).p-d)+')، <b>الدورات الأربع</b> = حقيبة المهندس PROMAX ('+m(tier(4).p-d)+').';
+ else if(n==1)h='اخترت دورة واحدة: <b>'+m(p.p-d)+'</b>'+up;
+ else h='🎁 مبروك! اخترت '+n+' دورات = <b>'+t.n+' '+'⭐'.repeat(t.st)+'</b><span class="upp">بـ <strong>'+m(t.p-d)+'</strong> بدل <s>'+m(p.sep)+'</s></span><em>ربحت '+m(p.sep-t.p+d)+' في جيبك</em>'+up;
+ if(dv()&&n)h+='<span class="upp drvn">☁️ على Google Drive: خصم '+m(DRV)+' على الطلب (في كل عرض)، الدفع بريدي موب / CCP فقط.</span>';
+ if(sel.ab){var pc=cur();if(!n)h='';h+='<span class="upp">🧮 + Autobat اشتراك سنوي <strong>'+m(ABP)+'</strong> ← المجموع الإجمالي <strong>'+m(pc.p)+'</strong></span>'}
  $('tr').className='tier'+(n>1?' ok':'');$('tr').innerHTML=h}
 function sum(){var p=cur(),sh=rate(),cc=sel.pay=='ccp';$('sp').textContent=p?p.n:'—';$('sq').textContent=p?m(p.p):'—';$('sl').textContent='سعر التوصيل ('+co().n+(sel.t=='o'?' · مكتب':' · منزل')+')';$('ss').textContent=m(sh);$('st').textContent=p?m(p.p+sh):'—';
   $('sq').parentNode.style.display=cc?'none':'';$('st').parentNode.style.display=cc?'none':'';$('sx1').className='x';$('sx2').className='x';$('sn').textContent=p?m(p.p):'—';$('sd').textContent=sh>0?m(sh):'—';
@@ -894,10 +970,11 @@ document.addEventListener('click',function(e){
  if(e.target.closest('#lb')){$('lb').classList.remove('on');return}
  var tb=e.target.closest('[data-tb]');if(tb){showTab(tb.dataset.tb);return}
  var cb=e.target.closest('[data-cp]');if(cb){var ce=$(cb.dataset.cp);cpy(cb.dataset.cp=='p_a'?String(cur()?cur().p:''):ce.textContent,cb);return}
-  var b=e.target.closest('[data-p],[data-k],[data-sp],[data-sc],[data-st],[data-pay],[data-md],[data-all]');if(!b||b.classList.contains('off'))return;var d=b.dataset;
+  var b=e.target.closest('[data-p],[data-k],[data-sp],[data-sc],[data-st],[data-pay],[data-md],[data-all],[data-ab]');if(!b||b.classList.contains('off'))return;var d=b.dataset;
  if(d.p){var pp=find(CS,d.p);fire('AddToCart',{content_ids:[d.p],content_name:pp.n,value:pp.p,currency:'DZD'});tog(d.p,true);draw();$('order').scrollIntoView();return}
  if(d.k){var tk=tier(+d.k);fire('AddToCart',{content_name:tk.n,value:tk.p,currency:'DZD'});if(d.k==4)sel.cs=CS.map(function(x){return x.id});draw();$('order').scrollIntoView();return}
- if(d.all){sel.cs=sel.cs.length==CS.length?[]:CS.map(function(x){return x.id})}if(d.sp)tog(d.sp);if(d.sc){sel.c=d.sc;sel.pc=d.sc}if(d.st)sel.t=d.st;if(d.pay)sel.pay=d.pay;if(d.md){sel.md=d.md;if(d.md=='d')sel.pay='ccp'}draw()});
+ if(d.all){sel.cs=sel.cs.length==CS.length?[]:CS.map(function(x){return x.id})}if(d.sp)tog(d.sp);if(d.sc){sel.c=d.sc;sel.pc=d.sc}if(d.st)sel.t=d.st;if(d.pay)sel.pay=d.pay;if(d.md){sel.md=d.md;if(d.md=='d')sel.pay='ccp';if(d.md=='u')sel.ab=false}if(d.ab){sel.ab=!sel.ab;if(sel.ab){sel.md='d';sel.pay='ccp';fire('AddToCart',{content_ids:['autobat'],content_name:'Autobat',value:ABP,currency:'DZD'})}}draw()});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-abadd]');if(!a)return;sel.ab=true;sel.md='d';sel.pay='ccp';fire('AddToCart',{content_ids:['autobat'],content_name:'Autobat',value:ABP,currency:'DZD'});draw();$('order').scrollIntoView()});
 document.addEventListener('keydown',function(e){if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('.op[role=button],.op[role=checkbox]')){e.preventDefault();e.target.click()}});
 
 /* ---- الدفع: عند الاستلام أو بريدي موب / CCP (سعر الدورة فقط، والتوصيل عند الوصول) ---- */
@@ -959,7 +1036,7 @@ function rcFbShow(o){var fb=$('rcfb');fb.className='rcfb on';$('rcw').href='http
 function thxOpen(o){var L=thxLang(),T=TH[L],P=function(v){var s=m(v);return L=='ar'?s:s.replace(/دج/g,'DA')};
  thxLast=o;
  $('thxh').textContent=T.t;$('thxs').textContent=o.dg?T.s2:T.s;$('oidl').textContent=T.no;$('oid').textContent='#'+o.oid;$('cpy').textContent=T.cp;
- var wn=o.dg?'Google Drive':W[o.w-1],qt=o.n==1?T.q1:T.qn(o.n);
+ var wn=o.dg?'Google Drive':W[o.w-1],qt=o.ab?(L=='ar'?o.n+(o.n>1?' عناصر':' عنصر')+' (مع Autobat)':o.n+' item'+(o.n>1?'s':'')+' (with Autobat)'):(o.n==1?T.q1:T.qn(o.n));
  var h='<div><span>'+T.qty+'</span><b>'+esc(qt)+'</b></div>'
   +(o.dg?'<div><span>Google Drive</span><b>'+esc(o.em)+'<small>'+esc(T.drv)+'</small></b></div>':'<div><span>'+T.dl+'</span><b>'+esc(o.co)+' · '+esc(o.t=='o'?T.o:T.h)+'<small>'+esc(wn)+' — '+esc(o.cm)+'</small></b></div>')
   +'<div class="tt"><span>'+T.tot+'</span><b>'+P(o.tot)+'</b></div>';
@@ -974,7 +1051,7 @@ function thxOpen(o){var L=thxLang(),T=TH[L],P=function(v){var s=m(v);return L=='
  var th=$('thx');th.classList.add('on');th.scrollTop=0;document.body.style.overflow='hidden';
  try{th.setAttribute('tabindex','-1');th.focus({preventScroll:true})}catch(e){}
  cfStart()}
-function thxReset(){$('f').reset();sel.cs=[];sel.w='';sel.c='dhd';sel.pc='dhd';sel.t='h';sel.pay='cod';sel.md='u';
+function thxReset(){$('f').reset();sel.cs=[];sel.w='';sel.c='dhd';sel.pc='dhd';sel.t='h';sel.pay='cod';sel.md='u';sel.ab=false;
  RC=null;rcBusy=0;$('rf').value='';rcShow();$('er').textContent='';icx=0;$('sb').disabled=false;draw()}
 function thxClose(){[].slice.call(document.querySelectorAll('.syncw')).forEach(function(e){e.remove()});$('thx').classList.remove('on');document.body.style.overflow='';cfStop();thxReset();window.scrollTo({top:0,behavior:'instant'})}
 $('thxb').addEventListener('click',thxClose);
@@ -1036,7 +1113,7 @@ $('f').addEventListener('submit',function(e){e.preventDefault();var er=$('er');e
   /* فوري: تُعرض صفحة الشكر بمجرد النقر، ويُسجَّل الطلب في الخلفية مع إعادة محاولة تلقائية */
   oBump(ok_);
   fire(C.PX_EVENT||'Purchase',{value:tot,currency:'DZD',content_ids:p.ids,content_name:p.n,content_type:'product',num_items:p.ids.length},{name:nm,phone:ph,wilaya:WL,commune:CM});
-  thxOpen({oid:oid,nm:nm,dg:D,em:em,n:p.ids.length,t:sel.t,co:c.n,w:sel.w,cm:cmv,tot:tot,paid:paid,due:due,cc:cc,rcOk:true,pn:p.n});
+  thxOpen({oid:oid,nm:nm,dg:D,em:em,ab:sel.ab,n:p.ids.length,t:sel.t,co:c.n,w:sel.w,cm:cmv,tot:tot,paid:paid,due:due,cc:cc,rcOk:true,pn:p.n});
   var rcP=cc?sendRc({id:oid,nm:nm,ph:ph,course:p.val,amount:p.p,due:due,w:WL,em:em}):null;
   qAdd(data);
   var ordP=sendRetry(data,3).then(function(ok){if(ok)qDel(oid);else syncWarn(oid,nm);return ok});
@@ -1047,6 +1124,45 @@ $('f').addEventListener('submit',function(e){e.preventDefault();var er=$('er');e
 draw();
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
 window.__ok=1;
+</script>
+<script>(function(){var c=document.querySelector('.abcard');if(!c)return;c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.style.removeProperty('--my')})})();</script>
+<script>
+/* ===== Autobat: كاروسيل الصور ===== */
+(function(){
+var AB={
+/* ← سعر البرنامج بالدينار الجزائري (مثال: 12000). إن بقي 0 يُعرض «قريباً» ويُمنع الطلب */
+ shots:['autobat/1.jpg','autobat/2.jpg','autobat/3.jpg','autobat/4.jpg']
+};
+function g(i){return document.getElementById(i)}
+if(!g('abcar'))return;
+var car=g('abcar'),dt=g('abdt'),sl=[],dots=[],cur=0;
+function build(){var ph=!AB.shots.length,n=ph?3:AB.shots.length,h='',d='';
+ for(var i=0;i<n;i++){h+=ph?'<figure class="abs ph"><div class="tb"><i></i><i></i><i></i></div><div class="bd">'+(i+1)+' / '+n+'</div></figure>':'<figure class="abs"><img src="'+esc(AB.shots[i])+'" alt="Autobat '+(i+1)+'" loading="lazy" decoding="async"></figure>';d+='<i></i>'}
+ car.innerHTML=h;dt.innerHTML=d;sl=[].slice.call(car.children);dots=[].slice.call(dt.children);mark(0);
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.6)mark(sl.indexOf(e.target))})},{root:car,threshold:[.6]});sl.forEach(function(x){io.observe(x)})}}
+function mark(i){if(i<0)return;cur=i;dots.forEach(function(x,k){x.classList.toggle('on',k==i)})}
+function go(i){if(!sl.length)return;i=Math.max(0,Math.min(sl.length-1,i));try{sl[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){sl[i].scrollIntoView()}mark(i)}
+g('abpv').addEventListener('click',function(){go(cur-1)});g('abnx').addEventListener('click',function(){go(cur+1)});
+var bx=document.createElement('div');bx.className='abbox';bx.innerHTML='<img alt="">';document.body.appendChild(bx);
+bx.addEventListener('click',function(){bx.classList.remove('on')});
+car.addEventListener('click',function(e){var im=e.target.closest('.abs img');if(!im)return;bx.firstChild.src=im.src;bx.classList.add('on')});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')bx.classList.remove('on')});
+build();
+
+
+/* تمرير تلقائي: كل 4 ثوانٍ، يتوقف عند المرور/اللمس/التركيز أو عند إخفاء التبويب، ويعود بعد التفاعل */
+var T=4000,tm=0,paused=0,wrap=g('abcar').parentNode;
+function nextAuto(){if(paused||document.hidden||!sl.length)return;go(cur>=sl.length-1?0:cur+1)}
+function play(){stop();if(sl.length>1&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){wrap.classList.add('playing');tm=setInterval(nextAuto,T)}}
+function stop(){if(tm)clearInterval(tm);tm=0;wrap.classList.remove('playing')}
+['mouseenter','focusin','touchstart','pointerdown'].forEach(function(ev){wrap.addEventListener(ev,function(){paused=1})});
+['mouseleave','focusout','touchend','pointerup','pointercancel'].forEach(function(ev){wrap.addEventListener(ev,function(){paused=0;play()})});
+[].forEach.call(dt.children,function(d,i){d.addEventListener('click',function(){go(i);play()})});
+g('abpv').addEventListener('click',play);g('abnx').addEventListener('click',play);
+document.addEventListener('keydown',function(e){if(e.key=='ArrowLeft'||e.key=='ArrowRight'){var r=wrap.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){go(cur+(e.key=='ArrowRight'?1:-1));play()}}});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){paused=!es[0].isIntersecting}).observe(wrap)}
+play();
+})();
 </script>
 <script>
 /* ===== تعدد اللغات: Ar / Fr / En — العربية هي الأصل، والترجمة تُطبَّق على النصوص تلقائياً ===== */
@@ -1239,6 +1355,35 @@ var D=[
 ["اختر بلديتك","Choisissez votre commune","Choose your commune"],
 ["📍 تظهر هنا البلديات التي بها مكاتب {0} في هذه الولاية.","📍 Seules les communes disposant d’un bureau {0} dans cette wilaya sont affichées.","📍 Only communes with a {0} office in this wilaya are shown."],
 ["اكتب اسم بلديتك بالفرنسية (Ex : Bab Ezzouar)","Écrivez le nom de votre commune (Ex : Bab Ezzouar)","Type your commune name in French (Ex: Bab Ezzouar)"]
+,
+["🆕 برنامج جديد","🆕 Nouveau logiciel","🆕 New software"],
+["برنامج","Logiciel","Software"],["للمهندسين","pour ingénieurs","for engineers"],
+["برنامج جزائري لمكاتب الدراسات، يجمع مراحل الدراسة الإنشائية لمبنى من الخرسانة المسلحة في واجهة واحدة.","Logiciel algérien pour bureaux d’études : toutes les étapes de l’étude structurelle d’un bâtiment en béton armé dans une seule interface.","An Algerian program for engineering offices, bringing every stage of a reinforced-concrete building’s structural design into one interface."],
+["برنامج الدراسة الإنشائية الجزائري","Le logiciel algérien d’étude structurelle","The Algerian structural design program"],
+["يقرأ البرنامج نموذج Robot أو ETABS مباشرة، ويطبّق النظام الجزائري المضاد للزلازل RPA 2024 وقواعد الخرسانة المسلحة CBA 93، ثم يُخرج مذكرة حساب Word ومخططات تسليح جاهزة.","Il lit directement le modèle Robot ou ETABS, applique le RPA 2024 et le CBA 93, puis produit une note de calcul Word et des plans de ferraillage prêts à l’emploi.","It reads your Robot or ETABS model directly, applies the Algerian seismic code RPA 2024 and CBA 93, then outputs a Word calculation report and ready reinforcement drawings."],
+["ربح الوقت","Gain de temps","Save time"],["قراءة آلية للقوى والعناصر من النموذج بدل النقل اليدوي.","Lecture automatique des efforts et des éléments du modèle, sans saisie manuelle.","Forces and elements are read automatically from the model instead of manual copying."],
+["أخطاء أقل","Moins d’erreurs","Fewer errors"],["تحقق آلي من النموذج قبل الحساب.","Vérification automatique du modèle avant le calcul.","Automatic model check before calculation."],
+["مذكرة حساب جاهزة","Note de calcul prête","Ready calculation report"],["مذكرة Word موحّدة بالمعادلات والجداول والتحققات.","Note Word unifiée avec équations, tableaux et vérifications.","A unified Word report with equations, tables and checks."],
+["كل شيء في مكان واحد","Tout au même endroit","Everything in one place"],["عشر وحدات متكاملة من النموذج إلى المخططات.","Dix modules intégrés, du modèle aux plans.","Ten integrated modules, from model to drawings."],
+["مطابق للتنظيم الجزائري","Conforme à la réglementation algérienne","Compliant with Algerian regulations"],
+["سعر البرنامج","Prix du logiciel","Program price"],["🛒 اطلب Autobat","🛒 Commander Autobat","🛒 Order Autobat"],["السعر قريباً","Prix bientôt","Price coming soon"],
+["📩 يصلك البرنامج عبر Google Drive على بريدك الإلكتروني بعد التأكد من الوصل.","📩 Le logiciel vous est envoyé par Google Drive sur votre e-mail après vérification du reçu.","📩 The program is sent to your email via Google Drive after we verify the receipt."],
+["سيصلك رابط Google Drive الخاص بالبرنامج على هذا البريد.","Le lien Google Drive du logiciel sera envoyé à cet e-mail.","The program’s Google Drive link will be sent to this email."],
+["الدفع عبر بريدي موب أو CCP","Paiement via BaridiMob ou CCP","Pay via BaridiMob or CCP"],["المبلغ المطلوب","Montant à payer","Amount due"],
+["اكتب اسمك ورقم هاتفك في سبب التحويل، ثم أرفق الوصل أسفله.","Indiquez votre nom et votre téléphone dans le motif du virement, puis joignez le reçu ci-dessous.","Write your name and phone in the transfer reason, then attach the receipt below."],
+["✅ تأكيد طلب Autobat","✅ Confirmer la commande Autobat","✅ Confirm Autobat order"],
+["🔒 معلوماتك تُستعمل فقط لإتمام طلبك والتواصل معك. بعد التأكد من الوصل نرسل لك البرنامج على بريدك عبر Google Drive.","🔒 Vos informations servent uniquement à traiter votre commande. Après vérification du reçu, nous vous envoyons le logiciel par Google Drive.","🔒 Your information is only used to process your order. After verifying the receipt we send you the program via Google Drive."],
+["سعر البرنامج سيُعلن قريباً.","Le prix sera annoncé bientôt.","The price will be announced soon."],
+["السابق","Précédent","Previous"],["التالي","Suivant","Next"],
+["اشتراك سنوي · على Google Drive فقط","Abonnement annuel · Google Drive uniquement","Annual subscription · Google Drive only"],
+["اشتراك سنوي","Abonnement annuel","Annual subscription"],
+["Autobat (اشتراك سنوي)","Autobat (abonnement annuel)","Autobat (annual subscription)"],
+["🆕 برنامج جديد · اشتراك سنوي","🆕 Nouveau logiciel · abonnement annuel","🆕 New software · annual subscription"],
+["🛒 أضف Autobat لطلبك","🛒 Ajouter Autobat à ma commande","🛒 Add Autobat to my order"],
+["📩 تضيفه لطلبك مع الدورات أو لوحده. بعد التأكد من الوصل يصلك رابط Google Drive على بريدك.","📩 Ajoutez-le à votre commande avec les cours ou seul. Après vérification du reçu, le lien Google Drive vous est envoyé par e-mail.","📩 Add it to your order with the courses or alone. After we verify the receipt, the Google Drive link is emailed to you."],
+["برنامج Autobat","Logiciel Autobat","Autobat software"],
+["🧮 + Autobat اشتراك سنوي","🧮 + Autobat abonnement annuel","🧮 + Autobat annual subscription"],
+["← المجموع الإجمالي","→ Total général","→ Grand total"]
 ];
 var PH={fr:[["حقيبة المهندس PROMAX","Pack Ingénieur PROMAX"],["حقيبة المهندس برو","Pack Ingénieur Pro"],["حقيبة المهندس","Pack Ingénieur"]],en:[["حقيبة المهندس PROMAX","Engineer Pack PROMAX"],["حقيبة المهندس برو","Engineer Pack Pro"],["حقيبة المهندس","Engineer Pack"]]};
 var WF=["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M’Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M’Ghair","El Menia"];
