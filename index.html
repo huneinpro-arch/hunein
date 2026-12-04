@@ -1118,8 +1118,10 @@ $('f').addEventListener('submit',function(e){e.preventDefault();var er=$('er');e
   qAdd(data);
   var ordP=sendRetry(data,3).then(function(ok){if(ok)qDel(oid);else syncWarn(oid,nm);return ok});
   /* الوصل: واتساب أولاً؛ إن تعذّر يُحفظ تلقائياً في Google Drive (نسخة مضمونة) ولا يُطلب من الزبون شيء */
-  if(rcP){var rc=RC;rcP.then(function(ok){if(ok)return;
-    return ordP.then(function(){return rcDrive(oid,rc)}).then(function(saved){
+  /* نسخة احتياطية دائمة: يُحفظ كل وصل في Google Drive دائماً (حتى لو نجح واتساب)، لأن رقم الاختبار قد لا يسلّم الرسالة خارج نافذة 24 ساعة */
+  if(rcP){var rc=RC;var drP=ordP.then(function(){return rcDrive(oid,rc)});
+    rcP.then(function(ok){if(ok)return;
+    return drP.then(function(saved){
       if(!saved&&$('thx').classList.contains('on')&&thxLast){thxLast.rcOk=false;rcFbShow(thxLast)}})})}});
 draw();
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
