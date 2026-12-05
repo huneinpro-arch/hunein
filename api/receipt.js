@@ -66,15 +66,28 @@ module.exports = async (req, res) => {
   const d = new Date(Date.now() + 3600000); // الجزائر UTC+1
   const p2 = (n) => String(n).padStart(2, '0');
   const when = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes());
-  const caption = [
+  const drive = clean(b.wilaya, 40) === 'Google Drive';
+  // Drive: طلب، تاريخ، الزبون، المنتج، الإيميل، الهاتف، المبلغ المدفوع
+  // فلاشة + CCP: طلب، تاريخ، الزبون، الولاية، البلدية، الهاتف، المنتج، المبلغ المدفوع، سعر التوصيل
+  const caption = (drive ? [
     '🛍 طلب جديد: ' + orderId,
     '📅 التاريخ: ' + when,
     '👤 الزبون: ' + clean(b.name, 80),
-    '📞 الهاتف: ' + clean(b.phone, 20),
-    clean(b.email, 80) ? '📧 الإيميل: ' + clean(b.email, 80) : '',
     '📦 المنتج: ' + clean(b.course, 160),
-    '💵 الإجمالي النهائي شامل التوصيل: ' + (amount + due) + ' DA',
-  ].filter(Boolean).join('\n');
+    clean(b.email, 80) ? '📧 الإيميل: ' + clean(b.email, 80) : '',
+    '📞 الهاتف: ' + clean(b.phone, 20),
+    '💰 المبلغ المدفوع: ' + amount + ' DA',
+  ] : [
+    '🛍 طلب جديد: ' + orderId,
+    '📅 التاريخ: ' + when,
+    '👤 الزبون: ' + clean(b.name, 80),
+    '📍 الولاية: ' + clean(b.wilaya, 40),
+    '📍 البلدية: ' + clean(b.commune, 60),
+    '📞 الهاتف: ' + clean(b.phone, 20),
+    '📦 المنتج: ' + clean(b.course, 160),
+    '💰 المبلغ المدفوع (CCP): ' + amount + ' DA',
+    due > 0 ? '🚚 سعر التوصيل: ' + due + ' DA' : '',
+  ]).filter(Boolean).join('\n');
 
   async function sendWA() {
     const fd = new FormData();

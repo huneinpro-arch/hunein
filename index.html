@@ -1011,7 +1011,7 @@ $('rf').addEventListener('change',function(){var f=this.files&&this.files[0];RC=
 function rcDrive(oid,rc){if(!rc)return Promise.resolve(false);var d=new URLSearchParams({rcOnly:'1',orderId:oid,rcMime:rc.mime,rcData:rc.b64}),n=0;
   function go(){return fetch(C.SHEET,{method:'POST',mode:'no-cors',body:d}).then(function(){return true},function(){return ++n<3?new Promise(function(r){setTimeout(r,1500*n)}).then(go):false})}return go()}
 function sendRc(o){if(!RC)return Promise.resolve(false);
-  return fetch('/api/receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:o.id,name:o.nm,phone:o.ph,course:o.course,amount:o.amount,due:o.due,wilaya:o.w,email:o.em||'',mime:RC.mime,filename:RC.name,file:RC.b64})})
+  return fetch('/api/receipt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:o.id,name:o.nm,phone:o.ph,course:o.course,amount:o.amount,due:o.due,wilaya:o.w,commune:o.cm||'',email:o.em||'',mime:RC.mime,filename:RC.name,file:RC.b64})})
    .then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)}).catch(function(){return false})}
 /* شريط الخطوات: يُضيء الخطوة الحالية */
 (function(){var L=document.querySelectorAll('#stp a'),S=[].slice.call(document.querySelectorAll('.fs'));
@@ -1115,7 +1115,7 @@ $('f').addEventListener('submit',function(e){e.preventDefault();var er=$('er');e
   oBump(ok_);
   fire(C.PX_EVENT||'Purchase',{value:tot,currency:'DZD',content_ids:p.ids,content_name:p.n,content_type:'product',num_items:p.ids.length},{name:nm,phone:ph,wilaya:WL,commune:CM});
   thxOpen({oid:oid,nm:nm,dg:D,em:em,ab:sel.ab,n:p.ids.length,t:sel.t,co:c.n,w:sel.w,cm:cmv,tot:tot,paid:paid,due:due,cc:cc,rcOk:true,pn:p.n});
-  var rcP=cc?sendRc({id:oid,nm:nm,ph:ph,course:p.val,amount:p.p,due:due,w:WL,em:em}):null;
+  var rcP=cc?sendRc({id:oid,nm:nm,ph:ph,course:p.val,amount:p.p,due:due,w:WL,cm:CM,em:em}):null;
   qAdd(data);
   if(!cc){try{fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(function(){})}catch(e){}}
   var ordP=sendRetry(data,3).then(function(ok){if(ok)qDel(oid);else syncWarn(oid,nm);return ok});
