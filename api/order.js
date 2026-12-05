@@ -38,15 +38,16 @@ module.exports = async (req, res) => {
   const d = new Date();
   const p2 = (n) => String(n).padStart(2, '0');
   const al = new Date(d.getTime() + (d.getTimezoneOffset() + 60) * 60000); // الجزائر UTC+1
-  const when = p2(al.getDate()) + '-' + p2(al.getMonth() + 1) + '-' + al.getFullYear() + ' ' + p2(al.getHours()) + ':' + p2(al.getMinutes());
+  const when = al.getFullYear() + '-' + p2(al.getMonth() + 1) + '-' + p2(al.getDate()) + ' ' + p2(al.getHours()) + ':' + p2(al.getMinutes());
   const body = [
     '🛍 طلب جديد: ' + orderId,
     '📅 التاريخ: ' + when,
     '👤 الزبون: ' + clean(b.fullName, 80),
+    '📞 الهاتف: ' + clean(b.phone, 20),
     '📍 الولاية: ' + clean(b.wilaya, 40),
     '📍 البلدية: ' + clean(b.commune, 60),
-    '📞 الهاتف: ' + clean(b.phone, 20),
-    '💰 الإجمالي شامل التوصيل: ' + total + ' دج',
+    '📦 المنتج: ' + clean(b.product, 120),
+    '💵 الإجمالي النهائي شامل التوصيل: ' + total + ' DA',
   ].join('\n');
 
   try {
