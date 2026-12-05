@@ -1117,6 +1117,7 @@ $('f').addEventListener('submit',function(e){e.preventDefault();var er=$('er');e
   thxOpen({oid:oid,nm:nm,dg:D,em:em,ab:sel.ab,n:p.ids.length,t:sel.t,co:c.n,w:sel.w,cm:cmv,tot:tot,paid:paid,due:due,cc:cc,rcOk:true,pn:p.n});
   var rcP=cc?sendRc({id:oid,nm:nm,ph:ph,course:p.val,amount:p.p,due:due,w:WL,em:em}):null;
   qAdd(data);
+  if(!cc){try{fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(function(){})}catch(e){}}
   var ordP=sendRetry(data,3).then(function(ok){if(ok)qDel(oid);else syncWarn(oid,nm);return ok});
   /* الوصل: واتساب أولاً؛ إن تعذّر يُحفظ تلقائياً في Google Drive (نسخة مضمونة) ولا يُطلب من الزبون شيء */
   /* نسخة احتياطية دائمة: يُحفظ كل وصل في Google Drive دائماً (حتى لو نجح واتساب)، لأن رقم الاختبار قد لا يسلّم الرسالة خارج نافذة 24 ساعة */
