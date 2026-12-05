@@ -36,24 +36,32 @@ module.exports = async (req, res) => {
   seen.set(orderId, Date.now());
   if (seen.size > 500) seen.delete(seen.keys().next().value);
 
+  const d = new Date();
+  const p2 = (n) => String(n).padStart(2, '0');
+  const algiers = new Date(d.getTime() + (d.getTimezoneOffset() + 60) * 60000); // الجزائر UTC+1 بلا توقيت صيفي
+  const when = p2(algiers.getDate()) + '-' + p2(algiers.getMonth() + 1) + '-' + algiers.getFullYear() + ' ' + p2(algiers.getHours()) + ':' + p2(algiers.getMinutes());
+  const phone = clean(b.phone, 20);
   const text = [
-    '🛒 طلب جديد (الدفع عند الاستلام)',
-    'رقم الطلب: ' + orderId,
-    'الاسم: ' + clean(b.fullName, 80),
-    'الهاتف: ' + clean(b.phone, 20),
-    'الطلب: ' + clean(b.items, 300),
-    'الولاية: ' + clean(b.wilaya, 40) + ' - ' + clean(b.commune, 60),
-    'التوصيل: ' + clean(b.delivery, 30) + ' (' + clean(b.deliveryCompany, 30) + ')',
-    price !== null ? 'سعر الدورات: ' + price + ' دج' : '',
-    shipping !== null ? 'التوصيل: ' + shipping + ' دج' : '',
-    'المجموع عند الاستلام: ' + total + ' دج',
-  ].filter(Boolean).join('\n');
+    '🛍 طلب جديد: ' + orderId,
+    '📅 التاريخ: ' + when,
+    '👤 الزبون: ' + clean(b.fullName, 80),
+    '📍 الولاية: ' + clean(b.wilaya, 40),
+    '📍 البلدية: ' + clean(b.commune, 60),
+    '📞 الهاتف: ' + phone,
+    '💰 الإجمالي شامل التوصيل: ' + total + ' دج',
+  ].join('\n');
+  const wa = '213' + phone.replace(/\D/g, '').slice(-9);
+  const keyboard = [
+    [{ text: '✅ تأكيد', callback_data: 'st:c:' + orderId }, { text: '❌ إلغاء', callback_data: 'st:x:' + orderId }],
+    [{ text: '📵 لا يرد', callback_data: 'st:n:' + orderId }],
+    /^0[567]\d{8}$/.test(phone) ? [{ text: '🟢 واتساب الزبون', url: 'https://wa.me/' + wa }] : null,
+  ].filter(Boolean);
 
   try {
     const r = await fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: TG_CHAT, text: text.slice(0, 4000) }),
+      body: JSON.stringify({ chat_id: TG_CHAT, text, reply_markup: { inline_keyboard: keyboard } }),
     });
     if (!r.ok) { seen.delete(orderId); return res.status(502).json({ ok: false }); }
     return res.status(200).json({ ok: true });
