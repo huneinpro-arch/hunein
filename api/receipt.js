@@ -63,16 +63,17 @@ module.exports = async (req, res) => {
 
   const ext = mime === 'application/pdf' ? 'pdf' : mime.split('/')[1];
   const filename = orderId + '.' + ext;
+  const d = new Date(Date.now() + 3600000); // الجزائر UTC+1
+  const p2 = (n) => String(n).padStart(2, '0');
+  const when = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes());
   const caption = [
-    '🧾 وصل دفع جديد (بريدي موب / CCP)',
-    'رقم الطلب: ' + orderId,
-    'الاسم: ' + clean(b.name, 80),
-    'الهاتف: ' + clean(b.phone, 20),
-    'الدورة: ' + clean(b.course, 160),
-    'المدفوع: ' + amount + ' دج',
-    'المتبقي عند الاستلام: ' + due + ' دج',
-    'الولاية: ' + clean(b.wilaya, 40),
-    clean(b.email, 80) ? 'البريد: ' + clean(b.email, 80) : '',
+    '🛍 طلب جديد: ' + orderId,
+    '📅 التاريخ: ' + when,
+    '👤 الزبون: ' + clean(b.name, 80),
+    '📞 الهاتف: ' + clean(b.phone, 20),
+    clean(b.email, 80) ? '📧 الإيميل: ' + clean(b.email, 80) : '',
+    '📦 المنتج: ' + clean(b.course, 160),
+    '💵 الإجمالي النهائي شامل التوصيل: ' + (amount + due) + ' DA',
   ].filter(Boolean).join('\n');
 
   async function sendWA() {
