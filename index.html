@@ -555,6 +555,23 @@ body.m3o{overflow:hidden}
 .abl li i{font-style:normal;font-size:21px;grid-row:span 2}.abl li b{font-weight:900}.abl li span{grid-column:2/4;color:var(--mut);font-size:14.5px;line-height:1.7}
 .abt{margin-bottom:18px}.abt>span{display:block;font-weight:800;color:var(--am2);margin-bottom:8px;font-size:14px}
 .abch{display:flex;flex-wrap:wrap;gap:8px}.abch em{font-style:normal;direction:ltr;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,194,26,.4);background:rgba(255,194,26,.08);color:var(--am2)}
+.abof{margin:0 0 16px;padding:16px;border-radius:20px;border:1px solid rgba(255,90,70,.55);background:linear-gradient(160deg,rgba(255,40,60,.16),rgba(255,138,61,.08));box-shadow:0 0 26px rgba(255,60,50,.25)}
+.abof-t{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:900;font-size:13.5px;color:#fff;background:linear-gradient(90deg,#ff1744,#ff7a2f);margin-bottom:10px}
+.abof-p{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px}
+.abof-p s{color:#ffb4a8;font-weight:800;font-size:19px}.abof-p b{font-size:32px;font-weight:900;color:var(--am2)}.abof-p em{font-style:normal;font-weight:900;font-size:13.5px;padding:3px 11px;border-radius:99px;background:rgba(57,238,107,.16);color:#6ff2a0}
+.abcd{display:flex;gap:9px;direction:ltr;margin-bottom:12px}
+.abcd div{flex:1;text-align:center;padding:10px 4px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,194,26,.16),rgba(255,138,61,.07) 55%,rgba(5,12,41,.75));border:1px solid rgba(255,194,26,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.28)}
+.abcd b{display:block;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;background:linear-gradient(180deg,#fff3c4,#ffc21a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(255,194,26,.35)}
+.abcd small{color:#ffe0a3;font-weight:800;font-size:12.5px;opacity:.9}
+.abcd div:last-child{border-color:rgba(255,138,61,.75);animation:abtick 1s ease-in-out infinite}
+@keyframes abtick{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 18px rgba(255,150,60,.45)}}
+@media(prefers-reduced-motion:reduce){.abcd div:last-child{animation:none}}
+.abof-m{margin:0;color:#ffe3da;font-size:14.5px;line-height:1.85;font-weight:700}
+.abof.end{display:none}
+.abcard .pr s{color:#ffb4a8;font-weight:800;margin-inline-end:8px}
+.abmini{align-self:flex-start;padding:5px 13px;border-radius:99px;background:rgba(255,194,26,.12);border:1px solid rgba(255,194,26,.5);color:#ffe9b8;font-weight:800;font-size:13px;direction:rtl}
+.abmini b{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums;color:#ffd24a}
+@media(prefers-reduced-motion:reduce){.abof-t{animation:none}}
 .abp{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px;border-radius:20px;border:1px solid rgba(255,194,26,.45);background:rgba(255,194,26,.07)}
 .abp small{display:block;color:var(--mut);font-weight:700}.abp b{font-size:28px;font-weight:900;color:var(--am2)}
 .abn{margin:14px 2px 0;color:var(--mut);font-size:14px;line-height:1.8}
@@ -622,7 +639,7 @@ body.m3o{overflow:hidden}
 <div class="g3" id="packs"></div>
 <div class="sub3" style="margin-top:44px">الدورات المتوفرة — 5,000 دج للدورة</div>
 <div class="g2" id="singles"></div>
-<div class="card rv abcard"><span class="abrb">✨ جديد · فريد من نوعه</span><div class="chd"><i class="abico" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44"><defs><linearGradient id="abg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1744"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#abg2)"/><path d="M14 48V26M32 48V14M50 48V26M14 26h36M14 37h36M10 48h44" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="14" r="3.5" fill="#fff"/></svg></i><div><h3>برنامج Autobat</h3><div class="st">🆕 برنامج جديد · اشتراك سنوي</div></div></div><p class="dsc" style="flex:1">برنامج جزائري يقرأ نموذج Robot أو ETABS، ويُخرج مذكرة حساب Word ومخططات تسليح جاهزة وفق RPA 2024 وCBA 93.</p><a href="#autobat" style="color:var(--bl2);font-weight:700;font-size:14px">📋 شاهد تفاصيل البرنامج</a><div class="pr"><strong>5,000 <i>دج</i></strong><span class="sv">اشتراك سنوي</span></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
+<div class="card rv abcard"><span class="abrb">✨ جديد · فريد من نوعه</span><div class="chd"><i class="abico" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44"><defs><linearGradient id="abg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1744"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#abg2)"/><path d="M14 48V26M32 48V14M50 48V26M14 26h36M14 37h36M10 48h44" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="14" r="3.5" fill="#fff"/></svg></i><div><h3>برنامج Autobat</h3><div class="st">🆕 برنامج جديد · اشتراك سنوي</div></div></div><p class="dsc" style="flex:1">برنامج جزائري يقرأ نموذج Robot أو ETABS، ويُخرج مذكرة حساب Word ومخططات تسليح جاهزة وفق RPA 2024 وCBA 93.</p><a href="#autobat" style="color:var(--bl2);font-weight:700;font-size:14px">📋 شاهد تفاصيل البرنامج</a><div class="abmini" id="abmini">🔥 عرض محدود · ينتهي بعد <b id="abmt">--</b></div><div class="pr"><s class="abs0">10,000 دج</s><strong>5,000 <i>دج</i></strong><span class="sv">اشتراك سنوي</span></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
 </div></section>
 
 
@@ -640,6 +657,10 @@ body.m3o{overflow:hidden}
 <li><i>🧩</i><b>كل شيء في مكان واحد</b><span>عشر وحدات متكاملة من النموذج إلى المخططات.</span></li>
 </ul>
 <div class="abt"><span>مطابق للتنظيم الجزائري</span><div class="abch"><em>RPA 2024</em><em>CBA 93</em><em>BAEL 91</em><em>DTR B.C 2.2</em><em>DTR B.C 2.42</em><em>DTR B.C 2.331</em></div></div>
+<div class="abof" id="abof"><span class="abof-t">🔥 عرض ديسمبر المحدود</span>
+<div class="abof-p"><s>10,000 دج</s><b>5,000 دج</b><em>وفّر 5,000 دج · نصف السعر</em></div>
+<div class="abcd" aria-live="off"><div><b id="cdd">00</b><small>يوم</small></div><div><b id="cdh">00</b><small>ساعة</small></div><div><b id="cdm">00</b><small>دقيقة</small></div><div><b id="cds">00</b><small>ثانية</small></div></div>
+<p class="abof-m">⏳ المدة محدودة والعرض محدود! ينتهي العرض يوم 31 ديسمبر 2026، وبداية من 1 جانفي 2027 يرجع سعر Autobat إلى 10,000 دج. برنامج يوفّر عليك ساعات من الحساب اليدوي ويُخرج مذكرة الحساب ومخططات التسليح جاهزة، فاغتنم السعر الحالي قبل نهاية الشهر.</p></div>
 <div class="abp"><div><small>اشتراك سنوي</small><b id="abpr">5,000 دج</b></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
 <p class="abn">📩 تضيفه لطلبك مع الدورات أو لوحده. بعد التأكد من الوصل يصلك رابط Google Drive على بريدك.</p>
 </div>
@@ -894,7 +915,7 @@ var FQ=[['ما هو محتوى دورة Robot حسب RPA 2024؟','Modélisation 
 $('fq').innerHTML=FQ.map(function(q,i){return '<details'+(i==0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p>'+(q[2]?'<div class="ap" id="ap3"></div>':'')+'</details>'}).join('');
 mkPlayer($('ap3'),AUD.who,'🎧 استمع للجواب');
 /* ---- النموذج ---- */
-var sel={cs:[],w:'',c:'dhd',pc:'dhd',t:'h',pay:'cod',md:'u',ab:false};var ABP=5000;
+var sel={cs:[],w:'',c:'dhd',pc:'dhd',t:'h',pay:'cod',md:'u',ab:false};var AB_END=Date.UTC(2026,11,31,23,0,0),ABP=Date.now()<AB_END?5000:10000;
 var DRV=700;function dv(){return !!sel&&sel.md=='d'}
 $('wl').innerHTML+=W.map(function(n,i){return '<option value="'+(i+1)+'">'+('0'+(i+1)).slice(-2)+' - '+n+'</option>'}).join('');
 function co(){return find(CO,sel.c)}
@@ -1131,6 +1152,16 @@ window.__ok=1;
 </script>
 <script>(function(){var c=document.querySelector('.abcard');if(!c)return;c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});c.addEventListener('pointerleave',function(){c.style.removeProperty('--mx');c.style.removeProperty('--my')})})();</script>
 <script>
+/* ===== Autobat: عرض ديسمبر (ينتهي 1 جانفي 2027 00:00 بتوقيت الجزائر) ===== */
+(function(){var g=function(i){return document.getElementById(i)},p2=function(n){return n<10?'0'+n:''+n},ended=0;
+ function end(){if(ended)return;ended=1;ABP=10000;var o=g('abof');if(o)o.className='abof end';var mi=g('abmini');if(mi)mi.style.display='none';
+  [].forEach.call(document.querySelectorAll('.abs0'),function(e){e.style.display='none'});
+  var pr=g('abpr');if(pr)pr.textContent='10,000 دج';[].forEach.call(document.querySelectorAll('.abcard .pr strong'),function(e){e.firstChild.nodeValue='10,000 '});
+  try{if(typeof draw=='function')draw()}catch(e){}}
+ function tick(){var t=AB_END-Date.now();if(t<=0)return end();var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+  [['cdd',p2(d)],['cdh',p2(h)],['cdm',p2(m)],['cds',p2(s)]].forEach(function(x){var e=g(x[0]);if(e)e.textContent=x[1]});
+  var mt=g('abmt');if(mt)mt.textContent=d+'d '+p2(h)+':'+p2(m)+':'+p2(s)}
+ if(Date.now()>=AB_END)end();else{tick();setInterval(tick,1000)}})();
 /* ===== Autobat: كاروسيل الصور ===== */
 (function(){
 var AB={
@@ -1370,6 +1401,10 @@ var D=[
 ["مذكرة حساب جاهزة","Note de calcul prête","Ready calculation report"],["مذكرة Word موحّدة بالمعادلات والجداول والتحققات.","Note Word unifiée avec équations, tableaux et vérifications.","A unified Word report with equations, tables and checks."],
 ["كل شيء في مكان واحد","Tout au même endroit","Everything in one place"],["عشر وحدات متكاملة من النموذج إلى المخططات.","Dix modules intégrés, du modèle aux plans.","Ten integrated modules, from model to drawings."],
 ["مطابق للتنظيم الجزائري","Conforme à la réglementation algérienne","Compliant with Algerian regulations"],
+["🔥 عرض ديسمبر المحدود","🔥 Offre limitée de décembre","🔥 Limited December offer"],["وفّر 5,000 دج · نصف السعر","Économisez 5 000 DA · moitié prix","Save 5,000 DA · half price"],
+["يوم","Jours","Days"],["ساعة","Heures","Hours"],["دقيقة","Minutes","Minutes"],["ثانية","Secondes","Seconds"],
+["⏳ المدة محدودة والعرض محدود! ينتهي العرض يوم 31 ديسمبر 2026، وبداية من 1 جانفي 2027 يرجع سعر Autobat إلى 10,000 دج. برنامج يوفّر عليك ساعات من الحساب اليدوي ويُخرج مذكرة الحساب ومخططات التسليح جاهزة، فاغتنم السعر الحالي قبل نهاية الشهر.","⏳ Durée limitée, offre limitée ! L’offre se termine le 31 décembre 2026 ; dès le 1er janvier 2027, le prix d’Autobat revient à 10 000 DA. Un logiciel qui vous évite des heures de calcul manuel et produit la note de calcul et les plans de ferraillage, profitez du prix actuel avant la fin du mois.","⏳ Limited time, limited offer! The offer ends on 31 December 2026; from 1 January 2027 Autobat returns to 10,000 DA. A program that saves hours of manual calculation and produces the calculation report and reinforcement drawings, so grab the current price before the month ends."],
+["🔥 عرض محدود · ينتهي بعد","🔥 Offre limitée · se termine dans","🔥 Limited offer · ends in"],
 ["سعر البرنامج","Prix du logiciel","Program price"],["🛒 اطلب Autobat","🛒 Commander Autobat","🛒 Order Autobat"],["السعر قريباً","Prix bientôt","Price coming soon"],
 ["📩 يصلك البرنامج عبر Google Drive على بريدك الإلكتروني بعد التأكد من الوصل.","📩 Le logiciel vous est envoyé par Google Drive sur votre e-mail après vérification du reçu.","📩 The program is sent to your email via Google Drive after we verify the receipt."],
 ["سيصلك رابط Google Drive الخاص بالبرنامج على هذا البريد.","Le lien Google Drive du logiciel sera envoyé à cet e-mail.","The program’s Google Drive link will be sent to this email."],
