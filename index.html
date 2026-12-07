@@ -525,7 +525,7 @@ body.m3o{overflow:hidden}
 #autobat{padding:76px 0;background:radial-gradient(900px 420px at 80% 0,rgba(59,140,255,.14),transparent 60%),var(--bg)}
 .opab{border-color:rgba(255,70,60,.55)!important;background:rgba(255,50,60,.07)!important}.opab.on{box-shadow:0 0 22px rgba(255,70,60,.45)}
 .upp.drvn{display:block;font-size:15px;line-height:1.8;color:#9fe8ff}
-.abcard{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.abcard{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px 28px;align-items:center}.abk1{display:flex;flex-direction:column;gap:12px;min-width:0}.abcard .abof{margin:0}
 .abcard{position:relative;border:0!important;background:linear-gradient(160deg,#2a0610,#120410 60%,#1a0508)!important;isolation:isolate;overflow:visible;transition:transform .3s,box-shadow .3s;box-shadow:0 0 28px rgba(255,40,60,.25),0 18px 50px rgba(0,0,0,.4);animation:abpulse 2.8s ease-in-out infinite}
 @keyframes abpulse{50%{box-shadow:0 0 60px rgba(255,60,50,.5),0 18px 50px rgba(0,0,0,.4)}}
 .abcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--abang,0deg),#ff1744,#ff8a3d,#ffd166,#ff3d5a,#ff1744);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:abspin 5s linear infinite;pointer-events:none;z-index:-1}
@@ -544,15 +544,14 @@ body.m3o{overflow:hidden}
 .abcard .btn.bp{background:linear-gradient(135deg,#ff2d4a,#ff8a3d);color:#fff;box-shadow:0 0 26px rgba(255,60,50,.55)}
 .abcard .btn.bp:hover{box-shadow:0 0 44px rgba(255,100,60,.95);filter:brightness(1.1)}
 @media(prefers-reduced-motion:reduce){.abcard,.abcard::before,.abico,.abrb{animation:none}}
-.abg{display:grid;grid-template-columns:1fr;gap:26px;align-items:start;margin-bottom:34px}
-@media(min-width:960px){.abg{grid-template-columns:1.05fr 1fr}}
+.abg{display:grid;grid-template-columns:1fr;gap:28px;max-width:980px;margin:0 auto 34px}
 .abc{border:1px solid var(--ln);border-radius:28px;padding:26px;background:linear-gradient(180deg,rgba(15,33,80,.85),rgba(6,15,53,.9));box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .abh{display:flex;align-items:center;gap:16px;margin-bottom:14px}.abh h3{margin:0;font-size:30px;font-weight:900;letter-spacing:.5px}.abh small{color:var(--mut);font-weight:700}
 .abic{width:72px;height:72px;flex:0 0 72px;filter:drop-shadow(0 10px 22px rgba(59,140,255,.45))}
 .abd{color:#dbe6ff;line-height:1.95;margin:0 0 16px;font-weight:600}
-.abl{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
-.abl li{display:grid;grid-template-columns:34px auto 1fr;align-items:center;gap:6px 10px;padding:11px 14px;border-radius:16px;background:rgba(59,140,255,.07);border:1px solid rgba(110,150,255,.16)}
-.abl li i{font-style:normal;font-size:21px;grid-row:span 2}.abl li b{font-weight:900}.abl li span{grid-column:2/4;color:var(--mut);font-size:14.5px;line-height:1.7}
+.abl{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.abl{grid-template-columns:repeat(2,1fr)}}@media(max-width:360px){.abl{grid-template-columns:1fr}}
+.abl li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px;border-radius:16px;background:rgba(59,140,255,.07);border:1px solid rgba(110,150,255,.16)}
+.abl li i{font-style:normal;font-size:28px;line-height:1}.abl li b{font-weight:900;font-size:15.5px}.abl li span{color:var(--mut);font-size:13.5px;line-height:1.7}
 .abt{margin-bottom:18px}.abt>span{display:block;font-weight:800;color:var(--am2);margin-bottom:8px;font-size:14px}
 .abch{display:flex;flex-wrap:wrap;gap:8px}.abch em{font-style:normal;direction:ltr;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,194,26,.4);background:rgba(255,194,26,.08);color:var(--am2)}
 .abof{margin:0 0 16px;padding:16px;border-radius:20px;border:1px solid rgba(255,90,70,.55);background:linear-gradient(160deg,rgba(255,40,60,.16),rgba(255,138,61,.08));box-shadow:0 0 26px rgba(255,60,50,.25)}
@@ -566,6 +565,7 @@ body.m3o{overflow:hidden}
 .abcd div:last-child{border-color:rgba(255,138,61,.75);animation:abtick 1s ease-in-out infinite}
 @keyframes abtick{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 18px rgba(255,150,60,.45)}}
 @media(prefers-reduced-motion:reduce){.abcd div:last-child{animation:none}}
+.abof-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}.abof-h .abof-t{margin-bottom:0}.abof-s{font-style:normal;font-weight:900;font-size:13.5px;padding:3px 11px;border-radius:99px;background:rgba(57,238,107,.16);color:#6ff2a0}
 .abof-m{margin:0;color:#ffe3da;font-size:14.5px;line-height:1.85;font-weight:700}
 .abof.end{display:none}
 .abcard .pr s{color:#ffb4a8;font-weight:800;margin-inline-end:8px}
@@ -573,9 +573,9 @@ body.m3o{overflow:hidden}
 .abmini b{direction:ltr;display:inline-block;font-variant-numeric:tabular-nums;color:#ffd24a}
 @media(prefers-reduced-motion:reduce){.abof-t{animation:none}}
 .abp{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px;border-radius:20px;border:1px solid rgba(255,194,26,.45);background:rgba(255,194,26,.07)}
-.abp small{display:block;color:var(--mut);font-weight:700}.abp b{font-size:28px;font-weight:900;color:var(--am2)}
+.abp s{color:#ffb4a8;font-weight:800;margin-inline-end:8px}.abp small{display:block;color:var(--mut);font-weight:700}.abp b{font-size:28px;font-weight:900;color:var(--am2)}
 .abn{margin:14px 2px 0;color:var(--mut);font-size:14px;line-height:1.8}
-.abcw{position:relative;direction:ltr}
+.abcw{position:relative;direction:ltr;padding:12px 12px 6px;border-radius:30px;border:1px solid rgba(110,150,255,.22);background:linear-gradient(180deg,rgba(15,33,80,.55),rgba(6,15,53,.6));box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .abcar{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;-webkit-overflow-scrolling:touch}.abcar::-webkit-scrollbar{display:none}
 .abs{flex:0 0 100%;scroll-snap-align:center;margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--ln);background:#060f35;aspect-ratio:1400/745;position:relative;cursor:zoom-in}
 .abs img{width:100%;height:100%;object-fit:cover;display:block;background:#050c29}
@@ -639,7 +639,9 @@ body.m3o{overflow:hidden}
 <div class="g3" id="packs"></div>
 <div class="sub3" style="margin-top:44px">الدورات المتوفرة — 5,000 دج للدورة</div>
 <div class="g2" id="singles"></div>
-<div class="card rv abcard"><span class="abrb">✨ جديد · فريد من نوعه</span><div class="chd"><i class="abico" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44"><defs><linearGradient id="abg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1744"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#abg2)"/><path d="M14 48V26M32 48V14M50 48V26M14 26h36M14 37h36M10 48h44" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="14" r="3.5" fill="#fff"/></svg></i><div><h3>برنامج Autobat</h3><div class="st">🆕 برنامج جديد · اشتراك سنوي</div></div></div><p class="dsc" style="flex:1">برنامج جزائري يقرأ نموذج Robot أو ETABS، ويُخرج مذكرة حساب Word ومخططات تسليح جاهزة وفق RPA 2024 وCBA 93.</p><a href="#autobat" style="color:var(--bl2);font-weight:700;font-size:14px">📋 شاهد تفاصيل البرنامج</a><div class="abmini" id="abmini">🔥 عرض محدود · ينتهي بعد <b id="abmt">--</b></div><div class="pr"><s class="abs0">10,000 دج</s><strong>5,000 <i>دج</i></strong><span class="sv">اشتراك سنوي</span></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
+<div class="card rv abcard"><span class="abrb">✨ جديد · فريد من نوعه</span><div class="abk1"><div class="chd"><i class="abico" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44"><defs><linearGradient id="abg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff1744"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#abg2)"/><path d="M14 48V26M32 48V14M50 48V26M14 26h36M14 37h36M10 48h44" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="14" r="3.5" fill="#fff"/></svg></i><div><h3>برنامج Autobat</h3><div class="st">🆕 برنامج جديد · اشتراك سنوي</div></div></div><p class="dsc" style="flex:1">برنامج جزائري يقرأ نموذج Robot أو ETABS، ويُخرج مذكرة حساب Word ومخططات تسليح جاهزة وفق RPA 2024 وCBA 93.</p><a href="#autobat" style="color:var(--bl2);font-weight:700;font-size:14px">📋 شاهد تفاصيل البرنامج</a><div class="pr"><s class="abs0">10,000 دج</s><strong>5,000 <i>دج</i></strong><span class="sv">اشتراك سنوي</span></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div><div class="abof" id="abof"><div class="abof-h"><span class="abof-t">🔥 عرض ديسمبر المحدود</span><em class="abof-s">وفّر 5,000 دج · نصف السعر</em></div>
+<div class="abcd" aria-live="off"><div><b id="cdd">00</b><small>يوم</small></div><div><b id="cdh">00</b><small>ساعة</small></div><div><b id="cdm">00</b><small>دقيقة</small></div><div><b id="cds">00</b><small>ثانية</small></div></div>
+<p class="abof-m">⏳ المدة محدودة والعرض محدود! ينتهي العرض يوم 31 ديسمبر 2026، وبداية من 1 جانفي 2027 يرجع سعر Autobat إلى 10,000 دج. برنامج يوفّر عليك ساعات من الحساب اليدوي ويُخرج مذكرة الحساب ومخططات التسليح جاهزة، فاغتنم السعر الحالي قبل نهاية الشهر.</p></div></div>
 </div></section>
 
 
@@ -647,6 +649,7 @@ body.m3o{overflow:hidden}
 <section id="autobat"><div class="c">
 <div class="sh rv"><span class="kick">🆕 برنامج جديد</span><h2>برنامج <em>Autobat</em> للمهندسين</h2><p>برنامج جزائري لمكاتب الدراسات، يجمع مراحل الدراسة الإنشائية لمبنى من الخرسانة المسلحة في واجهة واحدة.</p></div>
 <div class="abg rv">
+<div class="abcw"><div class="abcar" id="abcar" aria-label="لقطات من البرنامج"></div><div class="abcn"><button type="button" id="abpv" aria-label="السابق">‹</button><div class="abdt" id="abdt"></div><button type="button" id="abnx" aria-label="التالي">›</button></div></div>
 <div class="abc">
 <div class="abh"><svg class="abic" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="abg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b8cff"/><stop offset="1" stop-color="#0b2a7a"/></linearGradient></defs><rect width="96" height="96" rx="24" fill="url(#abg1)"/><path d="M20 70V34M48 70V22M76 70V34M20 34h56M20 52h56M14 70h68" stroke="#ffd24a" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/><text x="48" y="88" text-anchor="middle" font-family="Cairo,Arial,sans-serif" font-weight="900" font-size="15" fill="#fff">AB</text></svg><div><h3>Autobat</h3><small>برنامج الدراسة الإنشائية الجزائري</small></div></div>
 <p class="abd">يقرأ البرنامج نموذج Robot أو ETABS مباشرة، ويطبّق النظام الجزائري المضاد للزلازل RPA 2024 وقواعد الخرسانة المسلحة CBA 93، ثم يُخرج مذكرة حساب Word ومخططات تسليح جاهزة.</p>
@@ -657,14 +660,9 @@ body.m3o{overflow:hidden}
 <li><i>🧩</i><b>كل شيء في مكان واحد</b><span>عشر وحدات متكاملة من النموذج إلى المخططات.</span></li>
 </ul>
 <div class="abt"><span>مطابق للتنظيم الجزائري</span><div class="abch"><em>RPA 2024</em><em>CBA 93</em><em>BAEL 91</em><em>DTR B.C 2.2</em><em>DTR B.C 2.42</em><em>DTR B.C 2.331</em></div></div>
-<div class="abof" id="abof"><span class="abof-t">🔥 عرض ديسمبر المحدود</span>
-<div class="abof-p"><s>10,000 دج</s><b>5,000 دج</b><em>وفّر 5,000 دج · نصف السعر</em></div>
-<div class="abcd" aria-live="off"><div><b id="cdd">00</b><small>يوم</small></div><div><b id="cdh">00</b><small>ساعة</small></div><div><b id="cdm">00</b><small>دقيقة</small></div><div><b id="cds">00</b><small>ثانية</small></div></div>
-<p class="abof-m">⏳ المدة محدودة والعرض محدود! ينتهي العرض يوم 31 ديسمبر 2026، وبداية من 1 جانفي 2027 يرجع سعر Autobat إلى 10,000 دج. برنامج يوفّر عليك ساعات من الحساب اليدوي ويُخرج مذكرة الحساب ومخططات التسليح جاهزة، فاغتنم السعر الحالي قبل نهاية الشهر.</p></div>
-<div class="abp"><div><small>اشتراك سنوي</small><b id="abpr">5,000 دج</b></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
+<div class="abp"><div><small>اشتراك سنوي</small><s class="abs0">10,000 دج</s><b id="abpr">5,000 دج</b></div><button class="btn bp" type="button" data-abadd="1">🛒 أضف Autobat لطلبك</button></div>
 <p class="abn">📩 تضيفه لطلبك مع الدورات أو لوحده. بعد التأكد من الوصل يصلك رابط Google Drive على بريدك.</p>
 </div>
-<div class="abcw"><div class="abcar" id="abcar" aria-label="لقطات من البرنامج"></div><div class="abcn"><button type="button" id="abpv" aria-label="السابق">‹</button><div class="abdt" id="abdt"></div><button type="button" id="abnx" aria-label="التالي">›</button></div></div>
 </div>
 
 </div></section>
@@ -1495,7 +1493,7 @@ if(s0!='ar')setLang(s0);else setLang('ar');
     });
     var abc=document.querySelector('.abcard');if(abc){
       [].forEach.call(abc.querySelectorAll('.abn'),function(x){x.remove()});
-      var an=+DATA.ab||0;if(an>=MIN){var ae=document.createElement('div');ae.className='abn';ae.textContent='🔥 اشترك فيه '+fm(an)+' مهندس';var apr=abc.querySelector('.pr');abc.insertBefore(ae,apr||abc.lastChild)}
+      var an=+DATA.ab||0;if(an>=MIN){var ae=document.createElement('div');ae.className='abn';ae.textContent='🔥 اشترك فيه '+fm(an)+' مهندس';var apr=abc.querySelector('.pr');(apr?apr.parentNode:abc).insertBefore(ae,apr||null)}
     }
     pulse(R);
     [].forEach.call(document.querySelectorAll('#pl .op[data-sp]'),function(op){
