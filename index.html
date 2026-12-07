@@ -56,6 +56,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rg
 .hp{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 24px;padding:12px 18px;border:1px solid var(--ln);border-radius:20px;background:rgba(59,140,255,.07);width:fit-content;max-width:100%}
 .hp small{color:var(--mut)}.hp strong{font-size:42px;font-weight:900;color:var(--gr);line-height:1}.hp strong i{font-style:normal;font-size:19px;color:#fff}
 .act{display:flex;gap:12px;flex-wrap:wrap}
+.soc a.si,#fl a.si{width:46px;height:46px;padding:0;border-radius:50%;border:0;display:inline-grid;place-items:center;transition:.2s;box-shadow:0 6px 18px rgba(0,0,0,.35)}.si svg{width:24px;height:24px;fill:#fff}.si:hover{transform:translateY(-3px) scale(1.06);filter:brightness(1.1);color:#fff}a.si.si-fb{background:#1877f2}a.si.si-ig{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5)}a.si.si-wa{background:#25d366}.si-wa svg{fill:#fff}a.si.si-tg{background:#2aabee}#fl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#fl a.si{width:40px;height:40px}#fl .si svg{width:20px;height:20px}
 .soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .soc a{padding:8px 15px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--ln);font-size:13px;color:#d6e1ff;font-weight:600}.soc a:hover{border-color:var(--bl);color:var(--bl2)}
 .hv{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px 16px 20px;border:1px solid var(--ln);border-radius:32px;background:linear-gradient(160deg,rgba(15,33,80,.7),rgba(5,12,41,.9))}
@@ -160,6 +161,8 @@ form{padding:24px 28px 30px}
 .fs{margin-bottom:28px}
 .fs h3{font-size:18px;font-weight:900;color:#fff;margin-bottom:14px}
 .fs h3 b{display:none}
+#pm{grid-template-columns:1fr 1fr}#pm .op:only-child{grid-column:1/-1}@media(max-width:479px){#pm .op{flex-direction:column;text-align:center;gap:6px;padding:12px 8px}#pm .op .tx{text-align:center}#pm .op .ic{margin:0 auto}}
+#s2 .row,#s3 .row{grid-template-columns:1fr 1fr}#s2 .row .full,#s3 .row .full{grid-column:1/-1}#nt:empty{display:none}#ty{grid-template-columns:1fr 1fr}@media(max-width:479px){#ty .op{flex-direction:column;text-align:center;gap:6px;padding:12px 8px}#ty .op .tx{text-align:center}#ty .op .ic{margin:0 auto}#s2 .fld input,#s3 .fld select{padding-inline:10px;font-size:15px}}
 .row{display:grid;gap:12px}@media(min-width:600px){.row{grid-template-columns:1fr 1fr}.row .full{grid-column:1/-1}}
 .fld label{display:block;font-weight:700;font-size:14px;color:#c6d3f3;margin-bottom:6px}
 .fld input,.fld select{width:100%;height:54px;border:1px solid rgba(110,150,255,.28);border-radius:16px;background:#060f35;padding:0 16px;font:inherit;color:#eef3ff;outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
@@ -168,7 +171,7 @@ form{padding:24px 28px 30px}
 .fld select option{background:#0a1745;color:#eef3ff}
 .fld input:focus,.fld select:focus{border-color:var(--bl);box-shadow:0 0 0 4px rgba(59,140,255,.2)}
 .fld select:disabled{background-color:#0a1238;color:#6f82b8}
-.opts{display:grid;gap:10px}.o2{grid-template-columns:1fr}@media(min-width:560px){.o2{grid-template-columns:1fr 1fr}}
+.opts{display:grid;gap:10px}#pl{grid-template-columns:1fr 1fr}#pl .opall,#pl .opab{grid-column:1/-1}@media(max-width:479px){#pl{gap:8px}#pl .op:not(.opall):not(.opab){flex-direction:column;text-align:center;gap:6px;padding:12px 8px}#pl .op:not(.opall):not(.opab) .tx{text-align:center}#pl .op:not(.opall):not(.opab) .ic{margin:0 auto}}.o2{grid-template-columns:1fr}@media(min-width:560px){.o2{grid-template-columns:1fr 1fr}}
 .op{border:1.5px solid rgba(110,150,255,.25);border-radius:18px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;background:rgba(5,12,41,.7);color:#eef3ff;transition:.2s;font-weight:700;font-size:15px}
 .mdbox{margin:0 0 20px;padding:18px 14px 14px;border-radius:22px;background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(236,72,153,.10));border:2px solid #b36bff;box-shadow:0 0 0 4px rgba(179,107,255,.14)}
 .mdt{font-weight:900;font-size:clamp(18px,5vw,22px);color:#f3e6ff;text-align:center;margin-bottom:12px}
@@ -242,6 +245,11 @@ form{padding:24px 28px 30px}
 .thx-sum div:last-child{border:0}.thx-sum b{color:#fff;text-align:end}.thx-sum small{display:block;font-weight:600;color:#9fb2e3;font-size:13px;margin-top:2px}
 .thx-sum .tt b{color:var(--gr);font-size:19px}
 .thx .rcfb{margin:0 auto 16px;max-width:none}
+.btg{background:#2aabee;color:#04202e}.btg svg{width:22px;height:22px;fill:#04202e;flex:none}
+.tg{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));inset-inline-end:20px;width:58px;height:58px;border-radius:50%;background:#2aabee;display:none;align-items:center;justify-content:center;z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.45)}.tg svg{width:28px;height:28px;fill:#fff}@media(min-width:800px){.tg{display:flex}}
+.mb .btg{flex:none;width:54px;padding:0}.mb .btg svg{width:26px;height:26px}
+.thx-bx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.thx-bx .btn{width:100%;font-size:14px;padding:12px 8px;gap:8px}.thx .btn.btg{box-shadow:0 12px 30px rgba(42,171,238,.32)}.thx .btn.btg svg{width:24px;height:24px}
+.thx-h{display:block;margin-top:8px;color:var(--am2);font-size:12.5px;font-weight:700}.thx-h:empty{display:none}
 .thx-wa{margin:4px 0 6px}
 .thx-opt{display:inline-block;font-size:12.5px;font-weight:800;color:var(--am2);background:rgba(255,194,26,.12);border:1px solid rgba(255,194,26,.4);padding:1px 12px;border-radius:99px;margin-bottom:8px}
 .thx .btn.bw{width:100%;box-shadow:0 12px 30px rgba(37,211,102,.32)}.thx .btn.bw svg{width:24px;height:24px;fill:#06240f;flex:none}
@@ -249,6 +257,7 @@ form{padding:24px 28px 30px}
 #cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 @media(prefers-reduced-motion:reduce){.thx-ic:before,.thx-ic:after{animation:none;opacity:0}.thx-in,.thx .ck{animation:none}}
 /* faq */
+#fq{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}@media(min-width:700px){#fq{grid-template-columns:1fr 1fr;gap:14px 18px}}#fq details{margin-bottom:0}
 details{background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:18px;margin-bottom:12px;overflow:hidden;transition:.2s}
 details[open]{border-color:rgba(57,238,107,.45);background:rgba(57,238,107,.05)}
 summary{padding:18px 22px;cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -724,10 +733,12 @@ body.m3o{overflow:hidden}
 <div class="fld full" id="emw" style="display:none"><label for="em">البريد الإلكتروني (Gmail)</label><input id="em" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="example@gmail.com"><div class="note">سيصلك رابط Google Drive الخاص بالدورة على هذا البريد.</div></div>
 <div class="fld full"><div class="wan"><i>💬</i><span>الرجاء التسجيل برقم الواتساب أفضل حتى يتسنى لنا مراسلتكم أو التواصل معكم.</span></div></div></div></div>
 <div class="fs" id="s3"><h3><b>3</b> التوصيل</h3>
-<div class="fld" style="margin-bottom:14px"><label for="wl">الولاية</label><select id="wl"><option value="">اختر الولاية</option></select></div>
-<div class="fld"><label>شركة التوصيل</label><div class="opts o2" id="co"></div></div>
-<div class="fld" style="margin-top:14px"><label>مكان التوصيل</label><div class="opts o2" id="ty"></div></div>
-<div class="fld" style="margin-top:14px"><label for="cm">البلدية</label><select id="cm"></select><input id="cmt" placeholder="اكتب اسم بلديتك بالفرنسية (Ex : Bab Ezzouar)" style="display:none;margin-top:10px"><div class="note" id="nt"></div></div></div>
+<div class="fld" id="cow" style="display:none"><label>شركة التوصيل</label><div class="opts o2" id="co"></div></div>
+<div class="fld"><label>مكان التوصيل</label><div class="opts o2" id="ty"></div></div>
+<div class="row" style="margin-top:14px">
+<div class="fld"><label for="wl">الولاية</label><select id="wl"><option value="">اختر الولاية</option></select></div>
+<div class="fld"><label for="cm">البلدية</label><select id="cm"></select><input id="cmt" placeholder="اكتب اسم بلديتك بالفرنسية (Ex : Bab Ezzouar)" style="display:none;margin-top:10px"></div>
+<div class="note full" id="nt"></div></div></div>
 <div class="fs" id="s4"><h3><b>4</b> طريقة الدفع</h3>
 <div class="opts" id="pm"></div>
 <div class="pp" id="cp">
@@ -751,7 +762,7 @@ body.m3o{overflow:hidden}
 
 </div></div></section>
 
-<section id="faq"><div class="c" style="max-width:860px">
+<section id="faq"><div class="c" style="max-width:1100px">
 <div class="sh rv"><span class="kick">FAQ</span><h2>الأسئلة <em>الشائعة</em></h2></div>
 <div id="fq" class="rv"></div></div></section>
 
@@ -760,7 +771,7 @@ body.m3o{overflow:hidden}
 </div></section>
 
 <section class="fin"><div class="c rv"><span class="kick">جاهز تبدأ؟</span><h2>ابدأ رحلتك مع <em>حقيبة المهندس</em> اليوم</h2><p>فلاشة كاملة، مشاريع حقيقية، ومتابعة مباشرة من الأستاذ.</p>
-<div class="act"><a class="btn bp" href="#order">🛒 اطلب الآن</a><a class="btn bw" data-wa target="_blank" rel="noopener">واتساب حنين</a></div>
+<div class="act"><a class="btn bp" href="#order">🛒 اطلب الآن</a><a class="btn bw" data-wa target="_blank" rel="noopener">واتساب حنين</a><a class="btn btg" data-tg target="_blank" rel="noopener">تيليجرام حنين</a></div>
 <div class="soc" id="soc2" style="justify-content:center"></div></div></section>
 </main>
 
@@ -769,8 +780,9 @@ body.m3o{overflow:hidden}
 <div style="margin-top:14px;font-size:13px">© 2026 جميع الحقوق محفوظة</div></div></footer>
 
 <a class="wa" data-wa target="_blank" rel="noopener" aria-label="واتساب حنين"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.2c-.3 0-.7.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.500 1.500 3.700c.2.200 2.600 4.100 6.500 5.600 3.200 1.200 3.800 1 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.9.3-1.600.2-1.800-.1-.2-.4-.3-.8-.5s-2.200-1.100-2.500-1.200c-.3-.1-.6-.2-.8.200-.2.300-.9 1.200-1.100 1.400-.2.200-.4.300-.8.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.200-2.100-2.600-.2-.4 0-.6.200-.8l.6-.7c.2-.2.200-.4.400-.6.100-.3 0-.5 0-.7l-1.100-2.700c-.3-.7-.6-.6-.8-.6z"/></svg></a>
+<a class="tg" data-tg target="_blank" rel="noopener" aria-label="تيليجرام حنين"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 13.3 2.1 11.9c-1-.3-1-.9.2-1.4L20.500 3.500c.9-.3 1.600.2 1.400.8z"/></svg></a>
 <div class="lb" id="lb"><img alt=""></div>
-<div class="mb"><a class="btn bp" href="#order">🛒 اطلب الآن</a><a class="btn bw" data-wa target="_blank" rel="noopener" aria-label="واتساب حنين"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4z"/></svg></a></div>
+<div class="mb"><a class="btn bp" href="#order">🛒 اطلب الآن</a><a class="btn bw" data-wa target="_blank" rel="noopener" aria-label="واتساب حنين"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4z"/></svg></a><a class="btn btg" data-tg target="_blank" rel="noopener" aria-label="تيليجرام حنين"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 13.3 2.1 11.9c-1-.3-1-.9.2-1.4L20.500 3.500c.9-.3 1.600.2 1.400.8z"/></svg></a></div>
 
 <div class="thx" id="thx" role="dialog" aria-modal="true" aria-labelledby="thxh">
 <canvas id="cf" aria-hidden="true"></canvas>
@@ -781,7 +793,7 @@ body.m3o{overflow:hidden}
 <div class="oid"><span id="oidl"></span><b id="oid" dir="ltr">—</b><button type="button" id="cpy"></button></div>
 <div class="thx-sum" id="thxsum"></div>
 <div class="rcfb" id="rcfb"><b>⚠️ لم يصلنا الوصل تلقائياً</b><br>طلبك مسجّل، لكن تعذّر رفع الوصل. أرسله لنا الآن عبر واتساب مع رقم الطلب.<div class="act"><a class="btn bw" id="rcw" target="_blank" rel="noopener">💬 أرسل الوصل عبر واتساب</a><button type="button" class="btn bs" id="rcs" style="display:none">📤 مشاركة الوصل</button></div></div>
-<div class="thx-wa"><span class="thx-opt" id="thxo"></span><a class="btn bw" id="wal" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.2c-.3 0-.7.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.500 1.500 3.700c.2.200 2.600 4.100 6.500 5.600 3.200 1.200 3.800 1 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.9.3-1.600.2-1.800-.1-.2-.4-.3-.8-.5s-2.200-1.100-2.500-1.200c-.3-.1-.6-.2-.8.200-.2.300-.9 1.200-1.100 1.400-.2.200-.4.300-.8.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.200-2.100-2.600-.2-.4 0-.6.200-.8l.6-.7c.2-.2.200-.4.400-.6.100-.3 0-.5 0-.7l-1.100-2.700c-.3-.7-.6-.6-.8-.6z"/></svg><span id="walt"></span></a></div>
+<div class="thx-wa"><span class="thx-opt" id="thxo"></span><div class="thx-bx"><a class="btn bw" id="wal" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.2c-.3 0-.7.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.500 1.500 3.700c.2.200 2.600 4.100 6.500 5.600 3.200 1.200 3.800 1 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.9.3-1.600.2-1.800-.1-.2-.4-.3-.8-.5s-2.200-1.100-2.500-1.200c-.3-.1-.6-.2-.8.200-.2.300-.9 1.200-1.100 1.400-.2.200-.4.300-.8.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.200-2.100-2.600-.2-.4 0-.6.200-.8l.6-.7c.2-.2.200-.4.400-.6.100-.3 0-.5 0-.7l-1.100-2.700c-.3-.7-.6-.6-.8-.6z"/></svg><span id="walt"></span></a><a class="btn btg" id="tgl" data-tg target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 13.3 2.1 11.9c-1-.3-1-.9.2-1.4L20.500 3.500c.9-.3 1.600.2 1.400.8z"/></svg><span id="tgt"></span></a></div><small class="thx-h" id="tgh"></small></div>
 <button type="button" class="thx-bk" id="thxb"></button>
 </div>
 </div>
@@ -792,7 +804,7 @@ var IMG={logo:"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LC
 /* الصوتيات: ملفات بجانب الصفحة في نفس المجلد */
 var AUD={robot:"robot-content.mp3",follow:"follow-up.mp3",who:"who-is-it-for.mp3",where:"where-courses.mp3",charp:"charpente-content.mp3",cad:"autocad-content.mp3",ma:"testimonial-morocco.mp3",sn:"testimonial-senegal.mp3"};
 /* WA = رقم مسؤول المبيعات لصفحة حنين */
-var C={PAY:{holder:'Rezki Bouyabane',ccp:'0018663900',key:'10',rip:'00799999001866390010'},WA:'213673939668',WA_SHOW:'0673939668',
+var C={PAY:{holder:'Rezki Bouyabane',ccp:'0018663900',key:'10',rip:'00799999001866390010'},WA:'213673939668',WA_SHOW:'0673939668',TG:'Huneinpro',
  /* بيكسل فيسبوك (بيكسل دورات 2). CAPI:true يرسل الأحداث أيضاً من الخادم عبر /api/capi */
  PIXEL:'1473274858152641',PX_EVENT:'Purchase',CAPI:true,
  SHEET:'https://script.google.com/macros/s/AKfycbzNR9VjoDsoEdvt6erg0DQ1p9np2KMuqsWcPHM3xocvfG3xG0HvH8CCvbpKC6wxUOU6/exec',
@@ -844,9 +856,11 @@ function cur0(){var cs=CS.filter(function(x){return sel.cs.indexOf(x.id)>-1}),n=
 document.querySelectorAll('[data-logo]').forEach(function(i){i.src='data:image/jpeg;base64,'+IMG.logo});
 document.querySelectorAll('[data-teacher]').forEach(function(i){i.src='data:image/jpeg;base64,'+IMG.teacher});
 var fav=document.createElement('link');fav.rel='icon';fav.href='data:image/jpeg;base64,'+IMG.logo;document.head.appendChild(fav);
-document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+C.WA});
-var socH='<a href="'+C.FB+'" target="_blank" rel="noopener">فيسبوك</a><a href="'+C.IG+'" target="_blank" rel="noopener">إنستغرام</a><a href="https://wa.me/'+C.WA+'" target="_blank" rel="noopener">واتساب حنين</a>';
-$('soc1').innerHTML=socH;$('soc2').innerHTML=socH;$('fl').innerHTML='<a href="'+C.FB+'" target="_blank" rel="noopener">فيسبوك</a>•<a href="'+C.IG+'" target="_blank" rel="noopener">إنستغرام</a>•<a href="https://wa.me/'+C.WA+'" target="_blank" rel="noopener">واتساب حنين</a>';
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+C.WA});document.querySelectorAll('[data-tg]').forEach(function(a){a.href='https://t.me/'+C.TG});
+var SI={fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.9c0-.8.2-1.2 1.3-1.2H17V2.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.7H8v3.2h2.6V21H14v-9.3h2.5l.4-3.2z"/></svg>',ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>',wa:'<svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.4 19.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.2c-.3 0-.7.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.500 1.500 3.700c.2.200 2.600 4.100 6.500 5.600 3.200 1.200 3.800 1 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.9.3-1.600.2-1.800-.1-.2-.4-.3-.8-.5s-2.200-1.100-2.500-1.200c-.3-.1-.6-.2-.8.200-.2.300-.9 1.200-1.100 1.400-.2.200-.4.300-.8.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.200-2.100-2.600-.2-.4 0-.6.200-.8l.6-.7c.2-.2.200-.4.400-.6.100-.3 0-.5 0-.7l-1.100-2.700c-.3-.7-.6-.6-.8-.6z"/></svg>',tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 13.3 2.1 11.9c-1-.3-1-.9.2-1.4L20.500 3.500c.9-.3 1.600.2 1.400.8z"/></svg>'};
+function siH(){return '<a class="si si-fb" href="'+C.FB+'" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">'+SI.fb+'</a><a class="si si-ig" href="'+C.IG+'" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">'+SI.ig+'</a><a class="si si-wa" href="https://wa.me/'+C.WA+'" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">'+SI.wa+'</a><a class="si si-tg" href="https://t.me/'+C.TG+'" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">'+SI.tg+'</a>'}
+var socH=siH();
+$('soc1').innerHTML=socH;$('soc2').innerHTML=socH;$('fl').innerHTML=socH;
 var MD={
  rsa:{au:'ap',tab:'Robot Structural Analysis',note:'مراحل الدراسة الإنشائية كاملة حسب RPA 2024، من النمذجة إلى مذكرة الحساب.',prj:1,m:[['Modélisation','نمذجة الهيكل في البرنامج'],['Chargement de la structure','تعريف الأحمال وتطبيقها'],['Étude sismique','الدراسة الزلزالية حسب RPA 2024'],['Ferraillage des éléments','الأعمدة، الروافد والبلاطات'],['Fondation','semelle isolée، semelle filante، radier général'],['Note de calcul','إخراج مذكرة الحساب']]},
  cad:{au:'ap8',tab:'AutoCAD',note:'تعلّم رسم مخططات الهندسة المدنية على AutoCAD، حتى لو كنت لا تعرف الرسم من قبل.',m:[['Les poteaux','رسم الأعمدة'],['Les poutres','رسم الروافد'],['La dalle en corps creux','رسم البلاطة ذات البلوكات'],['Les plans','إخراج مخططات الهندسة المدنية'],['Les escaliers','رسم السلالم'],['L’architecture','فيديو على المخططات المعمارية']]},
@@ -910,7 +924,7 @@ var FQ=[['ما هو محتوى دورة Robot حسب RPA 2024؟','Modélisation 
 ['ما كانش تخفيض؟','كاين تخفيض كي تختار أكثر من دورة، وأنت تختار الدورات بنفسك: أي دورتين = حقيبة المهندس ⭐⭐ (6900 دج). أي 3 دورات = حقيبة المهندس برو ⭐⭐⭐ (7500 دج). الدورات الأربع = حقيبة المهندس PROMAX ⭐⭐⭐⭐ (8100 دج).'],
 ['كيف يتم التوصيل؟','تختار ولايتك وشركة التوصيل الأقرب إليك، ثم التوصيل إلى المنزل أو إلى مكتب الشركة في بلديتك. سعر التوصيل يظهر ويُضاف تلقائياً في الاستمارة.'],
 ['كيف أدفع؟ وهل يمكن الدفع عبر بريدي موب؟','عندك خياران: الدفع عند الاستلام (سعر الدورة + التوصيل تدفعهما لعامل التوصيل)، أو الدفع عبر بريدي موب / CCP: تحوّل سعر الدورة فقط وترفع وصل الدفع في الاستمارة، ثم تدفع حقوق التوصيل عند وصول الطلب إلى منزلك أو مكتب التوصيل.']];
-$('fq').innerHTML=FQ.map(function(q,i){return '<details'+(i==0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p>'+(q[2]?'<div class="ap" id="ap3"></div>':'')+'</details>'}).join('');
+$('fq').innerHTML=FQ.map(function(q,i){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p>'+(q[2]?'<div class="ap" id="ap3"></div>':'')+'</details>'}).join('');
 mkPlayer($('ap3'),AUD.who,'🎧 استمع للجواب');
 /* ---- النموذج ---- */
 var sel={cs:[],w:'',c:'dhd',pc:'dhd',t:'h',pay:'cod',md:'u',ab:false};var AB_END=Date.UTC(2026,11,31,23,0,0),ABP=Date.now()<AB_END?5000:10000;
@@ -985,7 +999,7 @@ function sum(){var p=cur(),sh=rate(),cc=sel.pay=='ccp';$('sp').textContent=p?p.n
   $('sb').textContent=cc?'📤 إرسال الوصل وتأكيد الطلب':'✅ تأكيد طلب الدورة'}
 function tog(id,on){var i=sel.cs.indexOf(id);if(on==null)on=i<0;if(on&&i<0)sel.cs.push(id);if(!on&&i>-1)sel.cs.splice(i,1)}
 document.addEventListener('click',function(e){
- if(e.target.closest('[data-wa]'))fire('Contact');
+ if(e.target.closest('[data-wa],[data-tg]'))fire('Contact');
  var lbx=e.target.closest('[data-lb]');if(lbx){var im=lbx.querySelector('img');$('lb').firstElementChild.src=im.src;$('lb').firstElementChild.alt=im.alt;$('lb').classList.add('on');return}
  if(e.target.closest('#lb')){$('lb').classList.remove('on');return}
  var tb=e.target.closest('[data-tb]');if(tb){showTab(tb.dataset.tb);return}
@@ -1041,11 +1055,11 @@ var icx=0;$('f').addEventListener('focusin',function(){if(!icx){icx=1;var pi=cur
 $('wl').addEventListener('change',function(){sel.w=this.value;draw()});
 /* ===== صفحة الشكر: ملء الشاشة + كونفيتي + 3 لغات ===== */
 var TH={
- ar:{s2:'تم تسجيل طلبك. سنراجع الوصل ثم نرسل لك رابط الدورة على بريدك الإلكتروني.',drv:'سيصلك رابط الدورة على هذا البريد بعد التأكد من الوصل.',t:'شكرًا لك! 🎉',s:'تم تسجيل طلبك بنجاح. سنتواصل معك قريبًا لتأكيد الطلب وترتيب التوصيل.',no:'رقم الطلب',cp:'نسخ',cd:'تم النسخ ✓',qty:'الكمية',dl:'التوصيل',tot:'المجموع',paid:'دفعته الآن',due:'تدفعه عند الوصول',opt:'اختياري',wa:'تأكيد الطلب عبر واتساب',bk:'العودة للصفحة الرئيسية',h:'للمنزل',o:'لمكتب الشركة',q1:'دورة واحدة',qn:function(n){return n+' دورات'},
+ ar:{s2:'تم تسجيل طلبك. سنراجع الوصل ثم نرسل لك رابط الدورة على بريدك الإلكتروني.',drv:'سيصلك رابط الدورة على هذا البريد بعد التأكد من الوصل.',t:'شكرًا لك! 🎉',s:'تم تسجيل طلبك بنجاح. سنتواصل معك قريبًا لتأكيد الطلب وترتيب التوصيل.',no:'رقم الطلب',cp:'نسخ',cd:'تم النسخ ✓',qty:'الكمية',dl:'التوصيل',tot:'المجموع',paid:'دفعته الآن',due:'تدفعه عند الوصول',opt:'اختياري',wa:'تأكيد عبر واتساب',tg:'تأكيد عبر تيليجرام',tgc:'تم نسخ رسالة طلبك، الصقها في محادثة تيليجرام.',bk:'العودة للصفحة الرئيسية',h:'للمنزل',o:'لمكتب الشركة',q1:'دورة واحدة',qn:function(n){return n+' دورات'},
   msg:function(o,tot){return 'السلام عليكم، أنا '+o.nm+'، سجّلت طلبي على الموقع (رقم الطلب: #'+o.oid+') وأودّ تأكيده. عدد الدورات: '+o.n+'، المجموع: '+tot+'.'}},
- fr:{s2:'Votre commande est enregistrée. Après vérification du reçu, nous vous enverrons le lien du cours par e-mail.',drv:'Le lien du cours vous sera envoyé à cet e-mail après vérification du reçu.',t:'Merci ! 🎉',s:'Votre commande a bien été enregistrée. Nous vous contacterons très bientôt pour la confirmer et organiser la livraison.',no:'N° de commande',cp:'Copier',cd:'Copié ✓',qty:'Quantité',dl:'Livraison',tot:'Total',paid:'Payé maintenant',due:'À payer à la livraison',opt:'Facultatif',wa:'Confirmer la commande via WhatsApp',bk:'Retour à l’accueil',h:'à domicile',o:'au bureau',q1:'1 cours',qn:function(n){return n+' cours'},
+ fr:{s2:'Votre commande est enregistrée. Après vérification du reçu, nous vous enverrons le lien du cours par e-mail.',drv:'Le lien du cours vous sera envoyé à cet e-mail après vérification du reçu.',t:'Merci ! 🎉',s:'Votre commande a bien été enregistrée. Nous vous contacterons très bientôt pour la confirmer et organiser la livraison.',no:'N° de commande',cp:'Copier',cd:'Copié ✓',qty:'Quantité',dl:'Livraison',tot:'Total',paid:'Payé maintenant',due:'À payer à la livraison',opt:'Facultatif',wa:'Confirmer via WhatsApp',tg:'Confirmer via Telegram',tgc:'Message de commande copié, collez-le dans la discussion Telegram.',bk:'Retour à l’accueil',h:'à domicile',o:'au bureau',q1:'1 cours',qn:function(n){return n+' cours'},
   msg:function(o,tot){return 'Bonjour, je suis '+o.nm+'. J’ai passé une commande sur le site (N° #'+o.oid+') et je souhaite la confirmer. Nombre de cours : '+o.n+', total : '+tot+'.'}},
- en:{s2:'Your order is placed. After checking the receipt we will email you the course link.',drv:'The course link will be sent to this email after we verify the receipt.',t:'Thank you! 🎉',s:'Your order has been placed successfully. We will contact you shortly to confirm it and arrange delivery.',no:'Order number',cp:'Copy',cd:'Copied ✓',qty:'Quantity',dl:'Delivery',tot:'Total',paid:'Paid now',due:'Pay on delivery',opt:'Optional',wa:'Confirm order via WhatsApp',bk:'Back to home',h:'to home',o:'to office',q1:'1 course',qn:function(n){return n+' courses'},
+ en:{s2:'Your order is placed. After checking the receipt we will email you the course link.',drv:'The course link will be sent to this email after we verify the receipt.',t:'Thank you! 🎉',s:'Your order has been placed successfully. We will contact you shortly to confirm it and arrange delivery.',no:'Order number',cp:'Copy',cd:'Copied ✓',qty:'Quantity',dl:'Delivery',tot:'Total',paid:'Paid now',due:'Pay on delivery',opt:'Optional',wa:'Confirm via WhatsApp',tg:'Confirm via Telegram',tgc:'Order message copied, paste it in the Telegram chat.',bk:'Back to home',h:'to home',o:'to office',q1:'1 course',qn:function(n){return n+' courses'},
   msg:function(o,tot){return 'Hello, I am '+o.nm+'. I placed an order on the website (order #'+o.oid+') and would like to confirm it. Courses: '+o.n+', total: '+tot+'.'}}
 };
 var cfRaf=0,thxLast=null;
@@ -1062,8 +1076,8 @@ function thxOpen(o){var L=thxLang(),T=TH[L],P=function(v){var s=m(v);return L=='
   +'<div class="tt"><span>'+T.tot+'</span><b>'+P(o.tot)+'</b></div>';
  if(o.cc)h+='<div><span>'+T.paid+'</span><b>'+P(o.paid)+'</b></div>'+(o.dg?'':'<div><span>'+T.due+'</span><b>'+P(o.due)+'</b></div>');
  $('thxsum').innerHTML=h;
- $('thxo').textContent=T.opt;$('walt').textContent=T.wa;$('thxb').textContent=T.bk;
- $('wal').href='https://wa.me/'+C.WA+'?text='+encodeURIComponent(T.msg(o,P(o.tot)));
+ $('thxo').textContent=T.opt;$('walt').textContent=T.wa;$('tgt').textContent=T.tg;$('tgh').textContent='';$('thxb').textContent=T.bk;
+ $('wal').href='https://wa.me/'+C.WA+'?text='+encodeURIComponent(T.msg(o,P(o.tot)));$('tgl').onclick=function(){var tx=T.msg(o,P(o.tot));try{navigator.clipboard.writeText(tx).then(function(){$('tgh').textContent=T.tgc})}catch(e){}};
  rcFbHide();if(o.cc&&!o.rcOk)rcFbShow(o);
  $('cpy').onclick=function(){var b=this,v=$('oid').textContent;function ok(){b.textContent=T.cd;setTimeout(function(){b.textContent=T.cp},1800)}
   function fb2(){var a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
@@ -1215,7 +1229,7 @@ var D=[
 ["من إعداد الأستاذ","Préparé par le formateur","Created by instructor"],["أمين بنقالة","Amin Bengalla","Amin Bengalla"],
 ["— مهندس مدني بخبرة 11 سنة","— ingénieur civil, 11 ans d’expérience","— civil engineer with 11 years of experience"],
 ["ابتداءً من","À partir de","From"],["دج","DA","DA"],["للدورة · أو وفّر أكثر مع الحقائب","par cours · ou économisez plus avec les packs","per course · or save more with the packs"],
-["شاهد الدورات والحقائب","Voir les cours et les packs","See courses and packs"],["⭐ اسمع آراء عملائنا الحقيقية","⭐ Écoutez les vrais avis de nos clients","⭐ Hear what our real customers say"],
+["تيليجرام حنين","Telegram Hunein","Telegram Hunein"],["شاهد الدورات والحقائب","Voir les cours et les packs","See courses and packs"],["⭐ اسمع آراء عملائنا الحقيقية","⭐ Écoutez les vrais avis de nos clients","⭐ Hear what our real customers say"],
 ["فلاشة جاهزة","Clé USB prête","Ready USB drive"],["فيديوهات + logiciels + مشاريع","Vidéos + logiciels + projets","Videos + software + projects"],
 ["باللهجة الجزائرية","En dialecte algérien","In Algerian dialect"],["من تثبيت البرنامج حتى الاحتراف","De l’installation du logiciel à l’expertise","From installing the software to mastery"],
 ["متابعة بعد الشراء","Suivi après l’achat","Support after purchase"],["تيليغرام · واتساب · هاتف","Telegram · WhatsApp · téléphone","Telegram · WhatsApp · phone"],
